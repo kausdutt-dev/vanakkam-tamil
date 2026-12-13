@@ -14,15 +14,15 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <style>
     :root {
-      --bg: #f8f6f2;
+      --bg: #f7f4ef;
       --surface: #ffffff;
-      --surface-alt: #f1ede6;
-      --border: #e4ddd2;
+      --surface-alt: #f0ece4;
+      --border: #e3dcd0;
       --text: #1c1917;
-      --muted: #6b645c;
+      --muted: #69625a;
       --primary: #c84e2a;
       --primary-fg: #ffffff;
-      --primary-soft: rgba(200, 78, 42, 0.11);
+      --primary-soft: rgba(200, 78, 42, 0.10);
       --success: #15803d;
       --success-soft: rgba(21, 128, 61, 0.11);
       --warning: #b45309;
@@ -30,21 +30,22 @@
       --error: #dc2626;
       --error-soft: rgba(220, 38, 38, 0.11);
       --accent-blue: #1d4ed8;
-      --accent-blue-soft: rgba(29, 78, 216, 0.11);
+      --accent-blue-soft: rgba(29, 78, 216, 0.10);
       --accent-teal: #0f766e;
-      --accent-teal-soft: rgba(15, 118, 110, 0.11);
-      --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 4px 14px rgba(28, 25, 23, 0.04);
-      --radius: 14px;
+      --accent-teal-soft: rgba(15, 118, 110, 0.10);
+      --shadow: 0 2px 6px rgba(28, 25, 23, 0.05), 0 10px 26px rgba(28, 25, 23, 0.05);
+      --shadow-card: 0 4px 12px rgba(28, 25, 23, 0.06), 0 16px 36px rgba(28, 25, 23, 0.07);
+      --radius: 16px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
     html[data-theme="dark"] {
-      --bg: #0f1117;
-      --surface: #181b23;
-      --surface-alt: #212531;
-      --border: #2c3140;
+      --bg: #101218;
+      --surface: #181c24;
+      --surface-alt: #222734;
+      --border: #2e3445;
       --text: #f3f1ed;
-      --muted: #9ca3b3;
+      --muted: #9ba3b4;
       --primary: #e86a42;
       --primary-fg: #ffffff;
       --primary-soft: rgba(232, 106, 66, 0.16);
@@ -58,7 +59,8 @@
       --accent-blue-soft: rgba(96, 165, 250, 0.15);
       --accent-teal: #2dd4bf;
       --accent-teal-soft: rgba(45, 212, 191, 0.15);
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
+      --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.42);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -86,7 +88,7 @@
       z-index: 30;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: calc(10px + var(--safe-top)) 14px 10px;
+      padding: calc(9px + var(--safe-top)) 14px 9px;
     }
     .topbar-inner {
       max-width: 1200px;
@@ -103,10 +105,10 @@
       color: #fff; font-weight: 800; font-size: 16px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
+    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
     .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .stat-strip { display: none; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); margin-right: 8px; }
+    .stat-strip { display: none; align-items: center; gap: 14px; font-size: 12px; color: var(--muted); margin-right: 8px; }
     .stat-strip strong { color: var(--text); }
     .icon-btn {
       height: 36px; padding: 0 10px; border-radius: 10px;
@@ -138,16 +140,16 @@
       border-right: 1px solid var(--border);
       background: var(--surface);
       position: sticky;
-      top: 57px;
-      height: calc(100vh - 57px);
+      top: 55px;
+      height: calc(100vh - 55px);
       overflow-y: auto;
       padding: 14px 12px 24px;
     }
     .main-area {
       flex: 1;
       min-width: 0;
-      padding: 16px 14px calc(86px + var(--safe-bottom));
-      max-width: 860px;
+      padding: 14px 14px calc(88px + var(--safe-bottom));
+      max-width: 780px;
       margin: 0 auto;
       width: 100%;
     }
@@ -168,13 +170,14 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 2px; padding: 6px 2px; border-radius: 10px;
       font-size: 11px; font-weight: 600; color: var(--muted); position: relative;
+      transition: color 0.15s ease, background 0.15s ease;
     }
     .bnav-btn .ico { font-size: 18px; line-height: 1; }
     .bnav-btn.active { color: var(--primary); background: var(--primary-soft); }
     .bnav-badge {
-      position: absolute; top: 3px; right: 14%;
-      min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
-      background: var(--primary); color: #fff; font-size: 10px; font-weight: 700;
+      position: absolute; top: 3px; right: 12%;
+      min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px;
+      background: var(--success); color: #fff; font-size: 10px; font-weight: 700;
       display: flex; align-items: center; justify-content: center;
     }
 
@@ -182,11 +185,11 @@
       .sidebar { display: block; }
       .bottom-nav { display: none; }
       .stat-strip { display: flex; }
-      .main-area { padding: 26px 32px 48px; }
+      .main-area { padding: 24px 32px 48px; }
       .mobile-only { display: none !important; }
     }
 
-    /* Components */
+    /* Shared Components */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -200,7 +203,7 @@
 
     .pill {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 9px; border-radius: 999px;
+      padding: 4px 10px; border-radius: 999px;
       font-size: 12px; font-weight: 600;
       background: var(--surface-alt); color: var(--muted);
     }
@@ -214,61 +217,287 @@
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      min-height: 40px; padding: 8px 16px; border-radius: 10px;
-      font-size: 13px; font-weight: 600;
+      min-height: 42px; padding: 9px 16px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 600;
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      transition: transform 0.1s ease, border-color 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
     }
     .btn:hover { border-color: var(--primary); }
     .btn:active { transform: scale(0.97); }
     .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
-    .btn.primary:hover { opacity: 0.92; }
-    .btn.success { background: var(--success-soft); border-color: var(--success); color: var(--success); }
-    .btn.sm { min-height: 32px; padding: 5px 11px; font-size: 12px; border-radius: 8px; }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.primary:hover { opacity: 0.93; }
+    .btn.success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn.success-soft { background: var(--success-soft); border-color: transparent; color: var(--success); }
+    .btn.ghost { background: var(--surface-alt); border-color: transparent; }
+    .btn.sm { min-height: 34px; padding: 5px 12px; font-size: 12px; border-radius: 9px; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    /* Compact Level Header */
+    .level-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 2px 2px 4px;
+    }
+    .level-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin: 0;
+    }
 
     /* Progress bar */
     .pbar { height: 7px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
     .pbar-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.3s ease; }
     .pbar-fill.done { background: var(--success); }
 
+    /* Segmented Tabs */
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-alt);
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      min-height: 38px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .seg-cnt {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+    .seg-btn.active .seg-cnt {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .seg-btn.active .seg-cnt.pass {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .f-pill {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .f-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+
+    /* Card-First Learning Stage */
+    .deck-stage {
+      position: relative;
+      padding-bottom: 10px;
+    }
+    .deck-stage::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 2px;
+      height: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      opacity: 0.65;
+      z-index: 0;
+    }
+    .learn-card {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      min-height: 340px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      user-select: none;
+      touch-action: pan-y;
+      animation: cardEnter 0.22s ease;
+    }
+    .learn-card.word-card {
+      cursor: pointer;
+      align-items: center;
+      text-align: center;
+    }
+    .learn-card.word-card:hover { border-color: var(--primary); }
+    .word-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 0;
+    }
+    .fc-big { font-size: 30px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.18; }
+    .fc-script { font-size: 22px; color: var(--primary); font-weight: 600; }
+    .fc-phonetic { font-size: 13px; color: var(--muted); }
+    .fc-meaning { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+    .example-box {
+      width: 100%;
+      max-width: 440px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--surface-alt);
+      margin-top: 4px;
+    }
+    .tap-hint {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Compact Rule Card Elements */
+    .rule-formula {
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .rule-summary {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .phrase-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .phrase-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      text-align: left;
+      width: 100%;
+      transition: transform 0.1s ease;
+    }
+    .phrase-row:active { transform: scale(0.985); }
+    .phrase-ta { font-weight: 700; font-size: 14.5px; color: var(--text); }
+    .phrase-en { font-size: 13px; color: var(--muted); }
+
+    /* Deck Navigation Controls */
+    .deck-nav {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .deck-nav.two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* 10-Question Exam Segments */
+    .exam-dots {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+    }
+    .exam-dot {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .exam-dot.current { background: var(--primary); transform: scaleY(1.25); }
+    .exam-dot.ok { background: var(--success); }
+    .exam-dot.bad { background: var(--error); }
+
+    .score-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      background: var(--surface-alt);
+      border: 4px solid var(--border);
+    }
+    .score-ring.pass {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .score-ring.fail {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
     /* Callouts */
     .callout {
-      padding: 12px 14px; border-radius: 11px;
-      background: var(--primary-soft); border: 1px solid rgba(200, 78, 42, 0.22);
+      padding: 12px 14px; border-radius: 12px;
+      background: var(--primary-soft);
       font-size: 13.5px; display: flex; gap: 10px; align-items: flex-start;
     }
-    .callout.tip { background: var(--warning-soft); border-color: rgba(180, 83, 9, 0.25); }
-    .callout.ok { background: var(--success-soft); border-color: rgba(21, 128, 61, 0.3); }
-    .callout.bad { background: var(--error-soft); border-color: rgba(220, 38, 38, 0.3); }
-
-    /* Tabs */
-    .tabbar {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .tabbar::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      flex-shrink: 0; min-height: 38px; padding: 7px 13px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface);
-      font-size: 13px; font-weight: 600; color: var(--text);
-      display: inline-flex; align-items: center; gap: 7px;
-    }
-    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .tab-btn .cnt {
-      font-size: 11px; padding: 1px 6px; border-radius: 6px;
-      background: var(--surface-alt); color: var(--muted);
-    }
-    .tab-btn.active .cnt { background: rgba(255,255,255,0.22); color: #fff; }
+    .callout.tip { background: var(--warning-soft); }
+    .callout.ok { background: var(--success-soft); }
+    .callout.bad { background: var(--error-soft); }
 
     /* Tables */
-    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-top: 8px; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13.5px; }
     th {
       background: var(--surface-alt); color: var(--muted); font-weight: 600;
-      font-size: 12px; padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
+      font-size: 12px; padding: 9px 11px; border-bottom: 1px solid var(--border); white-space: nowrap;
     }
-    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    td { padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
     .speak-link {
       font-weight: 600; color: var(--text); text-align: left;
@@ -276,18 +505,64 @@
     }
     .speak-link:hover { color: var(--primary); }
 
-    /* Flashcard Surface */
-    .flashcard {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
-      padding: 28px 20px; min-height: 290px; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; cursor: pointer; user-select: none; position: relative;
-      transition: border-color 0.15s ease;
+    /* Collapsible Accordion Cards (Review & Cheat Sheet) */
+    .acc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
     }
-    .flashcard:hover { border-color: var(--primary); }
-    .fc-big { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
-    .fc-script { font-size: 21px; color: var(--primary); font-weight: 600; margin-top: 6px; }
-    .fc-phonetic { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .acc-head {
+      width: 100%;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+    .acc-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+    }
+
+    /* Review Grids */
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) { .review-grid { grid-template-columns: 1fr 1fr; } }
+
+    .review-word-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    @media (min-width: 560px) { .review-word-grid { grid-template-columns: 1fr 1fr; } }
+    .review-word-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .review-word-card:hover { border-color: var(--primary); }
+    .review-word-card:active { transform: scale(0.985); }
+
+    /* Flashcard Rating Grid */
     .rate-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 600px) { .rate-grid { grid-template-columns: repeat(4, 1fr); } }
     .rate-btn {
@@ -315,19 +590,22 @@
     .tile:active { transform: scale(0.95); }
     .tile.placed { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    /* Quiz Grid */
+    /* Quiz / Exam Options */
     .quiz-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
     @media (min-width: 600px) { .quiz-grid { grid-template-columns: 1fr 1fr; } }
     .q-opt {
-      padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--border);
-      background: var(--surface-alt); text-align: left; font-size: 14px;
+      padding: 13px 14px; border-radius: 13px; border: 1.5px solid var(--border);
+      background: var(--surface-alt); text-align: left; font-size: 14.5px;
       display: flex; align-items: flex-start; gap: 10px;
+      transition: border-color 0.15s ease, transform 0.1s ease;
     }
+    .q-opt:not(:disabled):hover { border-color: var(--primary); }
+    .q-opt:not(:disabled):active { transform: scale(0.985); }
     .q-opt.correct { background: var(--success-soft); border-color: var(--success); font-weight: 700; }
     .q-opt.wrong { background: var(--error-soft); border-color: var(--error); }
-    .q-opt.dim { opacity: 0.5; }
+    .q-opt.dim { opacity: 0.48; }
     .q-letter {
-      width: 22px; height: 22px; border-radius: 6px; background: var(--surface);
+      width: 24px; height: 24px; border-radius: 7px; background: var(--surface);
       border: 1px solid var(--border); font-size: 12px; font-weight: 700;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
@@ -356,9 +634,7 @@
     .p-chip .pt { font-size: 13px; font-weight: 700; }
     .p-chip .pe { font-size: 11px; opacity: 0.78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Roadmap grid */
-    .roadmap-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 640px) { .roadmap-grid { grid-template-columns: 1fr 1fr; } }
+    /* Stat grid */
     .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (min-width: 640px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
 
@@ -389,11 +665,12 @@
     .search-row:hover { background: var(--surface-alt); }
 
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    @keyframes cardEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .speaking { animation: pulse 0.8s infinite; color: var(--primary); }
     .muted { color: var(--muted); }
     .h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
     .h3 { font-size: 16px; font-weight: 700; margin: 0; }
-    .bullets { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+    .bullets { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; }
   </style>
 </head>
 <body>
@@ -405,15 +682,15 @@
           <div class="brand-icon">த</div>
           <div>
             <div class="brand-title">Vanakkam Studio</div>
-            <div class="brand-sub">19-Level Spoken Tamil</div>
+            <div class="brand-sub">Spoken Tamil Cards & Exams</div>
           </div>
         </div>
 
         <div class="topbar-actions">
           <div class="stat-strip">
             <span>★ <strong id="st-xp">0</strong> XP</span>
+            <span><strong id="st-lvls">0</strong>/19 completed</span>
             <span><strong id="st-mastered">0</strong>/<span id="st-total">292</span> cards</span>
-            <span><strong id="st-lvls">0</strong>/19 levels</span>
           </div>
           <button id="btn-script" class="icon-btn" title="Toggle Tamil script">
             <span>தமிழ்</span><span id="dot-script" class="dot"></span>
@@ -433,8 +710,8 @@
 
     <!-- iPhone Bottom Tab Bar -->
     <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="bnav-btn" data-bnav="level"><span class="ico">📖</span><span>Learn</span></button>
-      <button class="bnav-btn" data-bnav="srs"><span class="ico">↻</span><span>Review</span><span id="bnav-due" class="bnav-badge" style="display:none">0</span></button>
+      <button class="bnav-btn" data-bnav="level"><span class="ico">🃏</span><span>Learn</span></button>
+      <button class="bnav-btn" data-bnav="review"><span class="ico">📚</span><span>Review</span><span id="bnav-done" class="bnav-badge" style="display:none">0</span></button>
       <button class="bnav-btn" data-bnav="conjugator"><span class="ico">⚡</span><span>Verbs</span></button>
       <button class="bnav-btn" data-bnav="cheatsheet"><span class="ico">▤</span><span>Cheat</span></button>
       <button class="bnav-btn" data-bnav="roadmap"><span class="ico">◎</span><span>Levels</span></button>
@@ -553,9 +830,42 @@
     ];
 
     const STORAGE_KEY = "vanakkam_pwa_v1";
+    const EXAM_LENGTH = 10;
+    const PASS_PCT = 80;
+
     function loadProgress() {
-      try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch (e) {}
-      return { xp: 0, studiedLevels: {}, srs: {}, solvedSentences: {}, quizBest: {}, showScript: true, speechRate: 1.0, activeLevel: 1, theme: null };
+      const defaults = {
+        xp: 0,
+        studiedLevels: {},
+        completedLevels: {},
+        examBest: {},
+        seenCards: {},
+        srs: {},
+        solvedSentences: {},
+        quizBest: {},
+        showScript: true,
+        speechRate: 1.0,
+        activeLevel: 1,
+        theme: null
+      };
+      try {
+        const r = localStorage.getItem(STORAGE_KEY);
+        if (r) {
+          const parsed = JSON.parse(r);
+          return {
+            ...defaults,
+            ...parsed,
+            studiedLevels: parsed.studiedLevels || {},
+            completedLevels: parsed.completedLevels || {},
+            examBest: parsed.examBest || {},
+            seenCards: parsed.seenCards || {},
+            srs: parsed.srs || {},
+            solvedSentences: parsed.solvedSentences || {},
+            quizBest: parsed.quizBest || {}
+          };
+        }
+      } catch (e) {}
+      return defaults;
     }
     let progress = loadProgress();
     function saveProgress() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {} }
@@ -568,14 +878,40 @@
     applyTheme();
 
     let state = {
-      mode: "level",
+      mode: "level",          // "level" | "review" | "conjugator" | "cheatsheet" | "roadmap"
       levelId: progress.activeLevel || 1,
-      tab: "lesson",
-      fcIdx: 0, fcFlipped: false, fcDir: "ta2en",
+      tab: "cards",           // "cards" | "exam" | "builder"
+      deckFilter: "all",      // "all" | "words" | "rules"
+      cardIdx: 0,
+      cardFlipped: false,
+      cardDir: "ta2en",
+      ruleDetailsOpen: false,
+      deckFinished: false,
+      // 10-question exam state
+      examLevelId: null,
+      examQs: [],
+      examIdx: 0,
+      examSel: null,
+      examScore: 0,
+      examDone: false,
+      examMissed: [],
+      examResults: [],
+      examJustPassed: false,
+      // Review page state
+      reviewFilter: "all",    // "all" | "completed" | "incomplete" | "srs"
+      reviewLevelId: null,
+      reviewSubTab: "words",  // "words" | "rules" | "sentences"
+      reviewHideEn: false,
+      reviewExpandedWord: null,
+      reviewOpenRule: 0,
+      // SRS mix inside Review
       srsQueue: [], srsIdx: 0, srsFlipped: false, srsDone: 0,
+      // SOV builder
       sbIdx: 0, sbAvail: [], sbSel: [], sbChecked: null, sbHint: false,
-      qIdx: 0, qSel: null, qScore: 0, qDone: false, qMissed: [],
-      cVerb: "po", cPron: "naan", cTense: "present"
+      // Conjugator
+      cVerb: "po", cPron: "naan", cTense: "present",
+      // Cheat sheet accordion
+      cheatOpen: 0
     };
 
     // Speech synthesis (iOS Safari supports ta-IN natively!)
@@ -608,20 +944,25 @@
 
     const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const getLevel = (id) => CURRICULUM.find(l => l.id === id) || CURRICULUM[0];
+    const isLevelComplete = (id) => !!progress.completedLevels[id]?.passed;
+    const getBestPct = (id) => progress.completedLevels[id]?.bestPct ?? progress.examBest[id]?.pct ?? null;
+
     function getAllCards() {
       const out = [];
       for (const l of CURRICULUM) for (const c of l.flashcards) out.push({ ...c, levelId: l.id, levelTitle: l.title });
       return out;
     }
+
     function getDueCards() {
       const now = Date.now(), due = [], fresh = [];
       for (const c of getAllCards()) {
         const st = progress.srs[c.id];
         if (st) { if ((st.nextReview || 0) <= now) due.push(c); }
-        else if (c.levelId === state.levelId || progress.studiedLevels[c.levelId]) fresh.push(c);
+        else if (c.levelId === state.levelId || isLevelComplete(c.levelId) || progress.studiedLevels[c.levelId]) fresh.push(c);
       }
       return [...due, ...fresh.slice(0, 15)];
     }
+
     function rateCard(id, q) {
       const prev = progress.srs[id] || { box: 0, reps: 0 };
       let box = prev.box, delay = 120000, xp = 2;
@@ -630,53 +971,230 @@
       else if (q === 3) { box = Math.min(4, Math.max(2, box + 1)); delay = (box >= 3 ? 24 : 6) * 3600000; xp = 5; }
       else { box = 4; delay = 4 * 86400000; xp = 8; }
       progress.srs[id] = { box, reps: (prev.reps || 0) + 1, nextReview: Date.now() + delay };
+      progress.seenCards[id] = true;
       progress.xp += xp;
       saveProgress();
       syncChrome();
     }
-    function getMastery(lvl) {
-      const a = progress.studiedLevels[lvl.id] ? 25 : 0;
-      const b = Math.round((lvl.flashcards.filter(c => (progress.srs[c.id]?.box || 0) >= 3).length / Math.max(1, lvl.flashcards.length)) * 30);
-      const c = Math.round((lvl.sentences.filter(s => progress.solvedSentences[s.id]).length / Math.max(1, lvl.sentences.length)) * 20);
-      const d = Math.round(((progress.quizBest[lvl.id] || 0) / Math.max(1, lvl.quiz.length)) * 25);
-      return Math.min(100, a + b + c + d);
+
+    function markCardSeen(cardId) {
+      if (cardId && !progress.seenCards[cardId]) {
+        progress.seenCards[cardId] = true;
+        saveProgress();
+      }
+    }
+
+    function getLevelSeenStats(lvl) {
+      const total = lvl.sections.length + lvl.flashcards.length;
+      let seen = 0;
+      lvl.sections.forEach((_, idx) => { if (progress.seenCards[`L${lvl.id}-R${idx+1}`]) seen++; });
+      lvl.flashcards.forEach(c => { if (progress.seenCards[c.id] || progress.srs[c.id]) seen++; });
+      return { seen, total, pct: Math.round((seen / Math.max(1, total)) * 100) };
+    }
+
+    function shuffleList(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Extract concise, tappable Tamil/English example pairs from a section's tables
+    function extractRuleExamples(sec) {
+      const pairs = [];
+      for (const tbl of (sec.tables || [])) {
+        const headers = tbl.headers || [];
+        let taCol = headers.findIndex(h => /tamil|sentence|phrase|pronoun|word|ending|form|number|case|post-position/i.test(h) && !/english|meaning|usage|register|context/i.test(h));
+        let enCol = headers.findIndex(h => /english|meaning|usage|context/i.test(h));
+        if (taCol === -1) taCol = 0;
+        if (enCol === -1) enCol = headers.length > 1 ? (taCol === 0 ? 1 : 0) : -1;
+        for (const row of (tbl.rows || [])) {
+          const ta = (row[taCol] || "").trim();
+          const en = enCol >= 0 ? (row[enCol] || "").trim() : "";
+          if (ta && !pairs.some(p => p.ta === ta)) {
+            pairs.push({ ta, en });
+          }
+          if (pairs.length >= 4) break;
+        }
+        if (pairs.length >= 4) break;
+      }
+      return pairs;
+    }
+
+    function firstSentence(text) {
+      if (!text) return "";
+      const clean = text.trim();
+      const match = clean.match(/^[^.!?]+[.!?]/);
+      if (match && match[0].length <= 165) return match[0];
+      return clean.length > 155 ? clean.slice(0, 152).trim() + "…" : clean;
+    }
+
+    function buildLearnDeck(lvl, filter = "all") {
+      const ruleCards = lvl.sections.map((sec, i) => ({
+        type: "rule",
+        id: `L${lvl.id}-R${i + 1}`,
+        num: i + 1,
+        total: lvl.sections.length,
+        heading: sec.heading,
+        formula: sec.formula || "",
+        shortSummary: firstSentence(sec.explanation || ""),
+        fullExplanation: sec.explanation || "",
+        bullets: sec.bullets || [],
+        tables: sec.tables || [],
+        examples: extractRuleExamples(sec),
+        tip: sec.tip || ""
+      }));
+      const wordCards = lvl.flashcards.map((c, i) => ({
+        type: "word",
+        num: i + 1,
+        total: lvl.flashcards.length,
+        ...c
+      }));
+      if (filter === "rules") return ruleCards;
+      if (filter === "words") return wordCards;
+      return [...ruleCards, ...wordCards];
+    }
+
+    // Build a fresh 10-question Exam (5 grammar + 5 vocab) for any level
+    function buildExam(lvl) {
+      const questions = [];
+
+      // 1. All 5 curated grammar/usage questions from lvl.quiz (with shuffled options)
+      for (const q of (lvl.quiz || [])) {
+        const indexed = q.options.map((opt, idx) => ({ opt, isAns: idx === q.answerIndex }));
+        const mixed = shuffleList(indexed);
+        questions.push({
+          kind: "Grammar",
+          prompt: q.prompt,
+          options: mixed.map(x => x.opt),
+          answerIndex: mixed.findIndex(x => x.isAns),
+          explanation: q.explanation
+        });
+      }
+
+      // 2. Fill up to EXAM_LENGTH (10) with fresh vocabulary questions from this level's flashcards
+      const needed = Math.max(0, EXAM_LENGTH - questions.length);
+      const pool = shuffleList(lvl.flashcards || []);
+      const allCards = getAllCards();
+
+      for (let i = 0; i < needed && i < pool.length; i++) {
+        const card = pool[i];
+        const askMeaning = i < Math.ceil(needed / 2); // 3 Tamil->Eng + 2 Eng->Tamil
+
+        if (askMeaning) {
+          const distractors = [];
+          const candidates = shuffleList([...lvl.flashcards, ...allCards]);
+          for (const cand of candidates) {
+            if (cand.id === card.id) continue;
+            const val = (cand.english || "").trim();
+            if (!val || val.toLowerCase() === card.english.trim().toLowerCase()) continue;
+            if (!distractors.some(d => d.toLowerCase() === val.toLowerCase())) {
+              distractors.push(val);
+            }
+            if (distractors.length === 3) break;
+          }
+          const mixed = shuffleList([
+            { opt: card.english, isAns: true },
+            ...distractors.map(d => ({ opt: d, isAns: false }))
+          ]);
+          questions.push({
+            kind: "Vocabulary",
+            prompt: `What does "${card.tamil}" mean?`,
+            promptScript: card.script || "",
+            sayText: card.tamil,
+            sayScript: card.script || "",
+            options: mixed.map(x => x.opt),
+            answerIndex: mixed.findIndex(x => x.isAns),
+            explanation: `${card.tamil}${card.script ? " (" + card.script + ")" : ""} = ${card.english}.${card.example ? ` Example: "${card.example}" (${card.exampleEn})` : ""}`
+          });
+        } else {
+          const distractors = [];
+          const candidates = shuffleList([...lvl.flashcards, ...allCards]);
+          for (const cand of candidates) {
+            if (cand.id === card.id) continue;
+            const val = (cand.tamil || "").trim();
+            if (!val || val.toLowerCase() === card.tamil.trim().toLowerCase()) continue;
+            if (!distractors.some(d => d.toLowerCase() === val.toLowerCase())) {
+              distractors.push(val);
+            }
+            if (distractors.length === 3) break;
+          }
+          const mixed = shuffleList([
+            { opt: card.tamil, isAns: true },
+            ...distractors.map(d => ({ opt: d, isAns: false }))
+          ]);
+          questions.push({
+            kind: "Spoken Tamil",
+            prompt: `How do you say "${card.english}" in spoken Tamil?`,
+            options: mixed.map(x => x.opt),
+            answerIndex: mixed.findIndex(x => x.isAns),
+            explanation: `"${card.english}" is "${card.tamil}"${card.script ? " (" + card.script + ")" : ""}.${card.example ? ` Example: "${card.example}"` : ""}`
+          });
+        }
+      }
+
+      return shuffleList(questions).slice(0, EXAM_LENGTH);
+    }
+
+    function startExam(levelId) {
+      const lvl = getLevel(levelId);
+      state.mode = "level";
+      state.levelId = lvl.id;
+      state.tab = "exam";
+      state.examLevelId = lvl.id;
+      state.examQs = buildExam(lvl);
+      state.examIdx = 0;
+      state.examSel = null;
+      state.examScore = 0;
+      state.examDone = false;
+      state.examMissed = [];
+      state.examResults = new Array(state.examQs.length).fill(null);
+      state.examJustPassed = false;
+      progress.activeLevel = lvl.id;
+      saveProgress();
+      syncChrome();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function syncChrome() {
       const all = getAllCards();
-      const mastered = all.filter(c => (progress.srs[c.id]?.box || 0) >= 3).length;
-      const lvlsDone = CURRICULUM.filter(l => getMastery(l) >= 75).length;
-      const due = getDueCards().length;
+      const mastered = all.filter(c => (progress.srs[c.id]?.box || 0) >= 3 || progress.seenCards[c.id]).length;
+      const lvlsDone = CURRICULUM.filter(l => isLevelComplete(l.id)).length;
       document.getElementById("st-xp").textContent = progress.xp;
       document.getElementById("st-mastered").textContent = mastered;
       document.getElementById("st-total").textContent = all.length;
       document.getElementById("st-lvls").textContent = lvlsDone;
       document.getElementById("dot-script").className = "dot" + (progress.showScript ? "" : " off");
       document.getElementById("btn-speed").textContent = (progress.speechRate === 0.75 ? "0.75×" : "1.0×");
-      const bDue = document.getElementById("bnav-due");
-      if (due > 0) { bDue.style.display = "flex"; bDue.textContent = due > 99 ? "99+" : due; } else { bDue.style.display = "none"; }
+
+      const bDone = document.getElementById("bnav-done");
+      if (lvlsDone > 0) { bDone.style.display = "flex"; bDone.textContent = lvlsDone; }
+      else { bDone.style.display = "none"; }
 
       document.querySelectorAll("[data-bnav]").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-bnav") === state.mode);
       });
-      renderSidebar(due);
+      renderSidebar(lvlsDone);
     }
 
-    function renderSidebar(due) {
+    function renderSidebar(lvlsDone) {
       const sb = document.getElementById("desktop-sidebar");
       const phases = [], map = new Map();
       for (const l of CURRICULUM) { if (!map.has(l.phase)) { map.set(l.phase, []); phases.push(l.phase); } map.get(l.phase).push(l); }
 
       sb.innerHTML = `
-        <div class="nav-heading">Accelerators</div>
-        <button class="nav-item ${state.mode==="srs"?"active":""}" data-gnav="srs">
-          <div class="between"><span><strong>↻ Daily SRS Review</strong></span><span class="pill primary mono">${due}</span></div>
+        <div class="nav-heading">Study Tools</div>
+        <button class="nav-item ${state.mode==="review"?"active":""}" data-gnav="review">
+          <div class="between"><span><strong>📚 Lesson Review</strong></span><span class="pill ${lvlsDone?"success":"primary"} mono">${lvlsDone}/19</span></div>
         </button>
         <button class="nav-item ${state.mode==="conjugator"?"active":""}" data-gnav="conjugator">
           <div class="between"><span><strong>⚡ Verb Conjugator</strong></span><span class="muted mono">9×6</span></div>
         </button>
         <button class="nav-item ${state.mode==="cheatsheet"?"active":""}" data-gnav="cheatsheet">
-          <div class="between"><span><strong>▤ Master Cheat Sheet</strong></span></div>
+          <div class="between"><span><strong>▤ Cheat Sheet</strong></span></div>
         </button>
         <button class="nav-item ${state.mode==="roadmap"?"active":""}" data-gnav="roadmap">
           <div class="between"><span><strong>◎ All 19 Levels</strong></span></div>
@@ -684,115 +1202,129 @@
         ${phases.map(ph => `
           <div class="nav-heading">${esc(ph)}</div>
           ${map.get(ph).map(l => {
-            const pct = getMastery(l);
+            const done = isLevelComplete(l.id);
+            const best = getBestPct(l.id);
+            const seen = getLevelSeenStats(l);
             const act = state.mode === "level" && state.levelId === l.id;
+            const barPct = done ? 100 : Math.max(seen.pct, best || 0);
             return `
               <button class="nav-item ${act?"active":""}" data-slvl="${l.id}">
-                <div class="between">
-                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">
+                <div class="between" style="flex-wrap:nowrap;width:100%">
+                  <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">
                     <span class="muted mono">L${l.id}</span> ${esc(l.title)}
                   </span>
-                  <span class="mono" style="font-size:11px;color:${pct>=75?"var(--success)":"var(--muted)"}">${pct>=75?"✓":pct+"%"}</span>
+                  <span class="mono" style="flex-shrink:0;font-size:11px;font-weight:700;color:${done?"var(--success)":"var(--muted)"}">${done ? "✓" : (best !== null ? best + "%" : seen.seen + "/" + seen.total)}</span>
                 </div>
-                <div class="pbar" style="height:4px"><div class="pbar-fill ${pct>=75?"done":""}" style="width:${pct}%"></div></div>
+                <div class="pbar" style="height:4px"><div class="pbar-fill ${done?"done":""}" style="width:${barPct}%"></div></div>
               </button>
             `;
           }).join("")}
         `).join("")}
       `;
       sb.querySelectorAll("[data-gnav]").forEach(b => b.addEventListener("click", () => switchGlobal(b.getAttribute("data-gnav"))));
-      sb.querySelectorAll("[data-slvl]").forEach(b => b.addEventListener("click", () => selectLevel(Number(b.getAttribute("data-slvl")), "lesson")));
+      sb.querySelectorAll("[data-slvl]").forEach(b => b.addEventListener("click", () => selectLevel(Number(b.getAttribute("data-slvl")), "cards")));
     }
 
-    function switchGlobal(mode) {
-      if (mode === "srs") {
-        state.mode = "srs";
-        state.srsQueue = getDueCards();
-        state.srsIdx = 0; state.srsFlipped = false; state.srsDone = 0;
-      } else {
-        state.mode = mode;
+    function switchGlobal(mode, reviewLevelId = null) {
+      state.mode = mode;
+      if (mode === "review") {
+        state.reviewLevelId = reviewLevelId;
+        state.reviewSubTab = "words";
+        state.reviewExpandedWord = null;
+        state.reviewOpenRule = 0;
+        if (state.reviewFilter === "srs") {
+          state.srsQueue = getDueCards();
+          state.srsIdx = 0; state.srsFlipped = false; state.srsDone = 0;
+        }
       }
       syncChrome();
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function selectLevel(id, tab = "lesson") {
-      state.mode = "level"; state.levelId = id; state.tab = tab;
-      state.fcIdx = 0; state.fcFlipped = false;
+    function selectLevel(id, tab = "cards", deckFilter = "all") {
+      state.mode = "level";
+      state.levelId = id;
+      state.tab = tab;
+      state.deckFilter = deckFilter;
+      state.cardIdx = 0;
+      state.cardFlipped = false;
+      state.ruleDetailsOpen = false;
+      state.deckFinished = false;
       state.sbIdx = 0; state.sbChecked = null; state.sbHint = false;
-      state.qIdx = 0; state.qSel = null; state.qScore = 0; state.qDone = false; state.qMissed = [];
-      progress.activeLevel = id; saveProgress();
-      initSB(); syncChrome(); render();
+      if (tab === "exam") {
+        startExam(id);
+        return;
+      }
+      progress.activeLevel = id;
+      saveProgress();
+      initSB();
+      syncChrome();
+      render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    function shuffleTokens(arr) {
+      const a = shuffleList(arr);
       if (a.length > 1 && a.every((v, i) => v.text === arr[i].text)) [a[0], a[1]] = [a[1], a[0]];
       return a;
     }
+
     function initSB() {
       const s = getLevel(state.levelId).sentences[state.sbIdx];
       if (!s) return;
-      state.sbAvail = shuffle(s.tokens.map((t, i) => ({ i, text: t })));
+      state.sbAvail = shuffleTokens(s.tokens.map((t, i) => ({ i, text: t })));
       state.sbSel = []; state.sbChecked = null; state.sbHint = false;
     }
 
     function render() {
       const m = document.getElementById("main-area");
-      if (state.mode === "srs") renderSRS(m);
+      if (state.mode === "review") renderReview(m);
       else if (state.mode === "conjugator") renderConjugator(m);
       else if (state.mode === "cheatsheet") renderCheatSheet(m);
       else if (state.mode === "roadmap") renderRoadmap(m);
       else renderLevel(m);
     }
 
+    // ==================== LEVEL SHELL (COMPACT & CARD-FIRST) ====================
     function renderLevel(m) {
       const lvl = getLevel(state.levelId);
-      const pct = getMastery(lvl);
-      const studied = !!progress.studiedLevels[lvl.id];
-      const mast = lvl.flashcards.filter(c => (progress.srs[c.id]?.box || 0) >= 3).length;
+      const done = isLevelComplete(lvl.id);
+      const best = getBestPct(lvl.id);
+      const deckTotal = lvl.sections.length + lvl.flashcards.length;
       const solv = lvl.sentences.filter(s => progress.solvedSentences[s.id]).length;
-      const best = progress.quizBest[lvl.id] || 0;
-      const tabs = [
-        { id: "lesson", label: "Lesson", cnt: lvl.sections.length },
-        { id: "flashcards", label: "Cards", cnt: `${mast}/${lvl.flashcards.length}` },
-        { id: "builder", label: "SOV", cnt: `${solv}/${lvl.sentences.length}` },
-        { id: "quiz", label: "Quiz", cnt: `${best}/${lvl.quiz.length}` }
-      ];
 
       m.innerHTML = `
-        <div class="stack">
-          <section class="card stack" style="gap:10px">
+        <div class="stack" style="gap:12px">
+          <div class="level-bar">
             <div class="between">
-              <div class="row">
-                <span class="pill primary">Level ${lvl.id} / 19</span>
-                <span class="muted" style="font-size:12px">${esc(lvl.phase)}</span>
+              <div class="row" style="gap:6px">
+                <span class="pill primary mono">Level ${lvl.id} / 19</span>
+                ${done
+                  ? `<span class="pill success">✓ Complete · ${best}%</span>`
+                  : (best !== null ? `<span class="pill warning mono">Best: ${best}%</span>` : `<span class="muted" style="font-size:12px">${esc(lvl.phase)}</span>`)}
               </div>
-              <div class="row">
-                ${lvl.id > 1 ? `<button class="btn sm" id="prev-l">← L${lvl.id-1}</button>` : ""}
-                ${lvl.id < 19 ? `<button class="btn sm" id="next-l">L${lvl.id+1} →</button>` : ""}
+              <div class="row" style="gap:6px">
+                ${lvl.id > 1 ? `<button class="btn sm" id="prev-l" aria-label="Previous level">← L${lvl.id-1}</button>` : ""}
+                ${lvl.id < 19 ? `<button class="btn sm" id="next-l" aria-label="Next level">L${lvl.id+1} →</button>` : ""}
               </div>
             </div>
-            <div>
-              <h2 class="h2">${esc(lvl.title)}</h2>
-              <div class="muted" style="font-size:13.5px;margin-top:3px">${esc(lvl.subtitle)}</div>
+            <div class="between">
+              <h1 class="level-title">${esc(lvl.title)}</h1>
+              <button class="btn sm ghost" id="open-lvl-review" title="Open full review page for this lesson">📚 Review</button>
             </div>
-            <div class="callout"><span>💡</span><div><strong>Core Rule:</strong> ${esc(lvl.keyTakeaway)}</div></div>
-            <div class="row" style="gap:10px">
-              <div class="pbar" style="flex:1"><div class="pbar-fill ${pct>=75?"done":""}" style="width:${pct}%"></div></div>
-              <span class="mono muted" style="font-size:12px">${pct}%</span>
-            </div>
-          </section>
+          </div>
 
-          <div class="tabbar">
-            ${tabs.map(t => `
-              <button class="tab-btn ${state.tab===t.id?"active":""}" data-ltab="${t.id}">
-                <span>${t.label}</span><span class="cnt mono">${t.cnt}</span>
-              </button>
-            `).join("")}
+          <div class="seg-bar" role="tablist">
+            <button class="seg-btn ${state.tab==="cards"?"active":""}" data-ltab="cards" role="tab">
+              <span>🃏 Cards</span><span class="seg-cnt mono">${deckTotal}</span>
+            </button>
+            <button class="seg-btn ${state.tab==="exam"?"active":""}" data-ltab="exam" role="tab">
+              <span>📝 Exam</span><span class="seg-cnt mono ${done?"pass":""}">${done ? "✓ " + best + "%" : "10Q"}</span>
+            </button>
+            <button class="seg-btn ${state.tab==="builder"?"active":""}" data-ltab="builder" role="tab">
+              <span>🧩 SOV</span><span class="seg-cnt mono">${solv}/${lvl.sentences.length}</span>
+            </button>
           </div>
 
           <div id="ltab-body"></div>
@@ -801,141 +1333,804 @@
 
       document.getElementById("prev-l")?.addEventListener("click", () => selectLevel(lvl.id - 1));
       document.getElementById("next-l")?.addEventListener("click", () => selectLevel(lvl.id + 1));
+      document.getElementById("open-lvl-review")?.addEventListener("click", () => switchGlobal("review", lvl.id));
       m.querySelectorAll("[data-ltab]").forEach(b => b.addEventListener("click", () => {
-        state.tab = b.getAttribute("data-ltab");
-        if (state.tab === "builder") initSB();
+        const nextTab = b.getAttribute("data-ltab");
+        if (nextTab === "exam") {
+          if (state.examLevelId !== lvl.id || !state.examQs.length) {
+            startExam(lvl.id);
+            return;
+          }
+          state.tab = "exam";
+        } else {
+          state.tab = nextTab;
+          if (nextTab === "builder") initSB();
+        }
         render();
       }));
 
       const body = document.getElementById("ltab-body");
-      if (state.tab === "lesson") renderLesson(body, lvl, studied);
-      else if (state.tab === "flashcards") renderFlashcards(body, lvl);
-      else if (state.tab === "builder") renderBuilder(body, lvl);
-      else renderQuiz(body, lvl);
+      if (state.tab === "cards") renderCardDeck(body, lvl);
+      else if (state.tab === "exam") renderExam(body, lvl);
+      else renderBuilder(body, lvl);
     }
 
-    function renderLesson(el, lvl, studied) {
-      el.innerHTML = `
-        <div class="stack">
-          ${lvl.sections.map((sec, i) => `
-            <article class="card stack" style="gap:10px">
+    // ==================== SWIPEABLE CARD-BASED LEARNING ====================
+    function renderCardDeck(el, lvl) {
+      const deck = buildLearnDeck(lvl, state.deckFilter);
+      const allCount = lvl.sections.length + lvl.flashcards.length;
+      const done = isLevelComplete(lvl.id);
+
+      if (state.deckFinished || state.cardIdx >= deck.length) {
+        if (!progress.studiedLevels[lvl.id]) {
+          progress.studiedLevels[lvl.id] = true;
+          progress.xp += 25;
+          saveProgress();
+          syncChrome();
+        }
+        el.innerHTML = `
+          <div class="card stack" style="text-align:center;align-items:center;padding:30px 20px;gap:14px">
+            <div class="score-ring pass" style="width:76px;height:76px;font-size:28px">🃏</div>
+            <div>
+              <h2 class="h2">Cards Complete!</h2>
+              <div class="muted" style="margin-top:4px;font-size:14px">
+                Ready for the <strong>10-question exam</strong>? Score <strong>80% (8/10)</strong> to mark Level ${lvl.id} complete.
+              </div>
+            </div>
+            <div class="stack" style="width:100%;max-width:320px;gap:8px;margin-top:4px">
+              <button id="deck-go-exam" class="btn primary">Start 10-Question Exam →</button>
+              <button id="deck-restart" class="btn">Review Cards Again</button>
+              <button id="deck-open-rev" class="btn ghost">Open Lesson Review Page</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("deck-go-exam")?.addEventListener("click", () => startExam(lvl.id));
+        document.getElementById("deck-restart")?.addEventListener("click", () => {
+          state.cardIdx = 0; state.cardFlipped = false; state.ruleDetailsOpen = false; state.deckFinished = false; render();
+        });
+        document.getElementById("deck-open-rev")?.addEventListener("click", () => switchGlobal("review", lvl.id));
+        return;
+      }
+
+      const card = deck[state.cardIdx];
+      markCardSeen(card.id);
+      const pct = Math.round(((state.cardIdx + 1) / Math.max(1, deck.length)) * 100);
+      const isLast = state.cardIdx === deck.length - 1;
+      const isTa = state.cardDir === "ta2en";
+
+      let cardHtml = "";
+      if (card.type === "rule") {
+        cardHtml = `
+          <div class="learn-card" id="active-learn-card">
+            <div class="stack" style="gap:12px">
               <div class="between">
-                <h3 class="h3">${i + 1}. ${esc(sec.heading)}</h3>
-                ${sec.formula ? `<span class="pill primary mono">${esc(sec.formula)}</span>` : ""}
+                <span class="pill blue">Key Rule ${card.num}/${card.total}</span>
+                <span class="mono muted" style="font-size:12px">${state.cardIdx + 1} / ${deck.length}</span>
               </div>
-              ${sec.explanation ? `<div class="muted" style="font-size:14px">${esc(sec.explanation)}</div>` : ""}
-              ${sec.bullets?.length ? `<ul class="bullets">${sec.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
-              ${(sec.tables || []).map(tbl => {
-                const tCols = (tbl.headers || []).map((h, ci) => /tamil|pronoun|ending|post-position|word|phrase|verb|case|form|number/i.test(h) && !/english|meaning|context|usage/i.test(h) ? ci : -1).filter(x => x >= 0);
-                return `
-                  <div>
-                    ${tbl.caption ? `<div class="muted" style="font-size:12px;font-weight:600;margin-bottom:4px">${esc(tbl.caption)}</div>` : ""}
-                    <div class="tbl-wrap"><table>
-                      <thead><tr>${(tbl.headers||[]).map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-                      <tbody>${(tbl.rows||[]).map(r => `<tr>${r.map((c, ci) => tCols.includes(ci)
-                        ? `<td><button class="speak-link" data-say="${esc(c)}"><span>${esc(c)}</span><span style="opacity:.55;font-size:12px">🔊</span></button></td>`
-                        : `<td class="muted">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
-                    </table></div>
-                  </div>
-                `;
-              }).join("")}
-              ${sec.tip ? `<div class="callout tip"><span>⚡</span><div><strong>Tip:</strong> ${esc(sec.tip)}</div></div>` : ""}
-            </article>
-          `).join("")}
-          <div class="card between">
-            <button id="btn-studied" class="btn ${studied?"success":""}">${studied ? "✓ Lesson Studied" : "Mark Studied (+25 XP)"}</button>
-            <button id="btn-to-fc" class="btn primary">Practice ${lvl.flashcards.length} Cards →</button>
-          </div>
-        </div>
-      `;
-      el.querySelectorAll("[data-say]").forEach(b => b.addEventListener("click", () => speak(b.getAttribute("data-say"), "", b)));
-      document.getElementById("btn-studied")?.addEventListener("click", () => {
-        if (!progress.studiedLevels[lvl.id]) { progress.studiedLevels[lvl.id] = true; progress.xp += 25; saveProgress(); syncChrome(); render(); }
-      });
-      document.getElementById("btn-to-fc")?.addEventListener("click", () => {
-        if (!progress.studiedLevels[lvl.id]) { progress.studiedLevels[lvl.id] = true; progress.xp += 25; saveProgress(); syncChrome(); }
-        state.tab = "flashcards"; state.fcIdx = 0; state.fcFlipped = false; render();
-      });
-    }
+              <h2 class="h2" style="font-size:20px;line-height:1.25">${esc(card.heading)}</h2>
+              ${card.formula ? `<div class="rule-formula mono">${esc(card.formula)}</div>` : ""}
+              ${card.shortSummary ? `<div class="rule-summary">${esc(card.shortSummary)}</div>` : ""}
 
-    function renderFlashcards(el, lvl) {
-      const cards = lvl.flashcards;
-      if (state.fcIdx >= cards.length) state.fcIdx = 0;
-      const c = cards[state.fcIdx];
-      const box = progress.srs[c.id]?.box || 0;
-      const bLabels = ["New","Learning","Reviewing","Familiar","Mastered"];
-      const bCls = ["","error","warning","primary","success"];
-      const isTa = state.fcDir === "ta2en";
+              ${card.examples.length ? `
+                <div class="phrase-chips">
+                  ${card.examples.map((ex, i) => `
+                    <button class="phrase-row" data-rsay="${esc(ex.ta)}">
+                      <div style="min-width:0">
+                        <div class="phrase-ta">${esc(ex.ta)}</div>
+                        ${ex.en ? `<div class="phrase-en">${esc(ex.en)}</div>` : ""}
+                      </div>
+                      <span style="font-size:15px;flex-shrink:0">🔊</span>
+                    </button>
+                  `).join("")}
+                </div>
+              ` : ""}
 
-      el.innerHTML = `
-        <div class="stack">
-          <div class="card between" style="padding:10px 14px">
-            <div class="row">
-              <span class="mono" style="font-size:12px;font-weight:700">${state.fcIdx+1}/${cards.length}</span>
-              <span class="pill ${bCls[box]}">${bLabels[box]}</span>
-              <span class="pill">${esc(c.tag)}</span>
+              ${card.tip ? `<div class="callout tip" style="padding:10px 12px;font-size:13px"><span>⚡</span><div>${esc(card.tip)}</div></div>` : ""}
+
+              ${(card.bullets.length || card.fullExplanation.length > card.shortSummary.length + 10) ? `
+                <div>
+                  <button id="btn-rule-more" class="btn sm ghost">${state.ruleDetailsOpen ? "Hide details ▲" : "More details ▼"}</button>
+                  ${state.ruleDetailsOpen ? `
+                    <div class="stack" style="margin-top:10px;gap:8px">
+                      ${card.fullExplanation ? `<div class="muted" style="font-size:13.5px">${esc(card.fullExplanation)}</div>` : ""}
+                      ${card.bullets.length ? `<ul class="bullets">${card.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+                    </div>
+                  ` : ""}
+                </div>
+              ` : ""}
             </div>
-            <div class="row">
-              <button id="fc-dir" class="btn sm">${isTa ? "Tamil → Eng" : "Eng → Tamil"}</button>
-              <button id="fc-prev" class="btn sm">←</button>
-              <button id="fc-next" class="btn sm">→</button>
+            <div class="between" style="padding-top:4px">
+              <span class="tap-hint">Tap any phrase to hear Tamil</span>
+              <span class="tap-hint">Swipe ← / →</span>
             </div>
           </div>
-
-          <div class="flashcard" id="fc-card">
-            ${!state.fcFlipped ? `
-              <div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">
-                ${isTa ? "Spoken Tamil — Tap to flip" : "Say in Spoken Tamil — Tap to reveal"}
+        `;
+      } else {
+        const box = progress.srs[card.id]?.box || 0;
+        const bLabels = ["New", "Learning", "Reviewing", "Familiar", "Mastered"];
+        const bCls = ["", "error", "warning", "primary", "success"];
+        cardHtml = `
+          <div class="learn-card word-card" id="active-learn-card">
+            <div class="between" style="width:100%">
+              <div class="row" style="gap:6px">
+                <span class="pill primary">${esc(card.tag || "Phrase")}</span>
+                <span class="pill ${bCls[box]}">${bLabels[box]}</span>
               </div>
-              ${isTa ? `
-                <div class="fc-big">${esc(c.tamil)}</div>
-                ${progress.showScript && c.script ? `<div class="fc-script">${esc(c.script)}</div>` : ""}
-                ${c.phonetic ? `<div class="fc-phonetic mono">[ ${esc(c.phonetic)} ]</div>` : ""}
-                <button id="fc-say" class="btn sm" style="margin-top:16px">🔊 Listen</button>
-              ` : `<div class="fc-big">${esc(c.english)}</div>`}
-            ` : `
-              <div class="stack" style="width:100%;max-width:480px;align-items:center">
-                <div class="fc-big">${esc(c.tamil)}</div>
-                ${progress.showScript && c.script ? `<div class="fc-script" style="margin-top:0">${esc(c.script)}</div>` : ""}
-                ${c.phonetic ? `<div class="fc-phonetic mono" style="margin-top:0">[ ${esc(c.phonetic)} ]</div>` : ""}
-                <div style="width:100%;height:1px;background:var(--border)"></div>
-                <div style="font-size:19px;font-weight:700">${esc(c.english)}</div>
-                ${c.example ? `
-                  <div style="width:100%;text-align:left;padding:12px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border)">
-                    <div class="between"><span class="muted" style="font-size:11px;font-weight:700">EXAMPLE</span><button id="fc-say-ex" class="btn sm">🔊</button></div>
-                    <div style="font-weight:700;margin-top:3px">${esc(c.example)}</div>
-                    <div class="muted" style="font-size:13px">${esc(c.exampleEn)}</div>
+              <span class="mono muted" style="font-size:12px">${state.cardIdx + 1} / ${deck.length}</span>
+            </div>
+
+            <div class="word-center">
+              ${!state.cardFlipped ? `
+                ${isTa ? `
+                  <div class="fc-big">${esc(card.tamil)}</div>
+                  ${progress.showScript && card.script ? `<div class="fc-script">${esc(card.script)}</div>` : ""}
+                  ${card.phonetic ? `<div class="fc-phonetic mono">[ ${esc(card.phonetic)} ]</div>` : ""}
+                  <button id="card-say" class="btn sm" style="margin-top:8px">🔊 Listen</button>
+                ` : `
+                  <div class="fc-meaning">${esc(card.english)}</div>
+                `}
+              ` : `
+                <div class="fc-big" style="font-size:24px">${esc(card.tamil)}</div>
+                ${progress.showScript && card.script ? `<div class="fc-script" style="font-size:19px">${esc(card.script)}</div>` : ""}
+                ${card.phonetic ? `<div class="fc-phonetic mono">[ ${esc(card.phonetic)} ]</div>` : ""}
+                <div style="width:64px;height:2px;background:var(--border);border-radius:2px;margin:4px 0"></div>
+                <div class="fc-meaning">${esc(card.english)}</div>
+                ${card.example ? `
+                  <div class="example-box">
+                    <div class="between">
+                      <span class="muted" style="font-size:11px;font-weight:700;letter-spacing:0.04em">EXAMPLE</span>
+                      <button id="card-say-ex" class="btn sm" style="min-height:28px;padding:2px 8px">🔊</button>
+                    </div>
+                    <div style="font-weight:700;font-size:14px;margin-top:3px">${esc(card.example)}</div>
+                    <div class="muted" style="font-size:13px">${esc(card.exampleEn)}</div>
                   </div>
                 ` : ""}
-                <button id="fc-say" class="btn sm">🔊 Hear phrase</button>
-              </div>
-            `}
+                <button id="card-say" class="btn sm" style="margin-top:4px">🔊 Hear phrase</button>
+              `}
+            </div>
+
+            <div class="between" style="width:100%">
+              <span class="tap-hint">${state.cardFlipped ? "Tap card to flip back" : "Tap card to flip"}</span>
+              <span class="tap-hint">Swipe ← / →</span>
+            </div>
+          </div>
+        `;
+      }
+
+      el.innerHTML = `
+        <div class="stack" style="gap:12px">
+          <div class="between" style="gap:8px">
+            <div class="filter-row">
+              <button class="f-pill ${state.deckFilter==="all"?"active":""}" data-df="all">All (${allCount})</button>
+              <button class="f-pill ${state.deckFilter==="words"?"active":""}" data-df="words">Words (${lvl.flashcards.length})</button>
+              <button class="f-pill ${state.deckFilter==="rules"?"active":""}" data-df="rules">Rules (${lvl.sections.length})</button>
+            </div>
+            ${card.type === "word" ? `<button id="card-dir" class="btn sm ghost">${isTa ? "TA → EN" : "EN → TA"}</button>` : ""}
           </div>
 
-          ${state.fcFlipped ? `
-            <div class="rate-grid">
-              <button class="rate-btn" data-rate="1"><div class="r-title" style="color:var(--error)">1 · Again</div><div class="r-sub">2 min</div></button>
-              <button class="rate-btn" data-rate="2"><div class="r-title" style="color:var(--warning)">2 · Hard</div><div class="r-sub">20 min</div></button>
-              <button class="rate-btn" data-rate="3"><div class="r-title" style="color:var(--primary)">3 · Good</div><div class="r-sub">Later</div></button>
-              <button class="rate-btn" data-rate="4"><div class="r-title" style="color:var(--success)">4 · Mastered</div><div class="r-sub">4 days</div></button>
+          <div class="pbar"><div class="pbar-fill ${done?"done":""}" style="width:${pct}%"></div></div>
+
+          <div class="deck-stage">${cardHtml}</div>
+
+          ${card.type === "word" && state.cardFlipped ? `
+            <div class="deck-nav two-col">
+              <button id="card-again" class="btn">↻ Practice Again</button>
+              <button id="card-gotit" class="btn primary">${isLast ? "Finish & Exam →" : "Got It ✓"}</button>
             </div>
-          ` : `<button id="fc-rev" class="btn primary" style="width:100%">Show Answer</button>`}
+          ` : `
+            <div class="deck-nav">
+              <button id="card-prev" class="btn" ${state.cardIdx === 0 ? "disabled" : ""}>← Prev</button>
+              ${card.type === "word"
+                ? `<button id="card-flip" class="btn primary">Flip Card</button>`
+                : `<button id="card-next-main" class="btn primary">${isLast ? "Take 10Q Exam →" : "Got It →"}</button>`}
+              <button id="card-next" class="btn">${isLast ? "Exam →" : "Next →"}</button>
+            </div>
+          `}
+
+          <div class="between" style="padding:2px 2px 0">
+            <span class="muted" style="font-size:12px">Finish cards or jump straight to the exam anytime</span>
+            <button id="quick-exam" class="btn sm ghost">Take 10Q Exam →</button>
+          </div>
         </div>
       `;
 
-      document.getElementById("fc-card")?.addEventListener("click", (e) => { if (e.target.closest("button")) return; state.fcFlipped = !state.fcFlipped; render(); });
-      document.getElementById("fc-rev")?.addEventListener("click", () => { state.fcFlipped = true; render(); });
-      document.getElementById("fc-say")?.addEventListener("click", (e) => { e.stopPropagation(); speak(c.tamil, c.script, e.currentTarget); });
-      document.getElementById("fc-say-ex")?.addEventListener("click", (e) => { e.stopPropagation(); speak(c.example, "", e.currentTarget); });
-      document.getElementById("fc-dir")?.addEventListener("click", () => { state.fcDir = isTa ? "en2ta" : "ta2en"; state.fcFlipped = false; render(); });
-      document.getElementById("fc-prev")?.addEventListener("click", () => { state.fcIdx = (state.fcIdx - 1 + cards.length) % cards.length; state.fcFlipped = false; render(); });
-      document.getElementById("fc-next")?.addEventListener("click", () => { state.fcIdx = (state.fcIdx + 1) % cards.length; state.fcFlipped = false; render(); });
-      el.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => {
-        rateCard(c.id, Number(b.getAttribute("data-rate")));
-        state.fcIdx = (state.fcIdx + 1) % cards.length; state.fcFlipped = false; render();
+      const goNext = () => {
+        if (state.cardIdx < deck.length - 1) {
+          state.cardIdx++;
+          state.cardFlipped = false;
+          state.ruleDetailsOpen = false;
+        } else {
+          state.deckFinished = true;
+        }
+        render();
+      };
+      const goPrev = () => {
+        if (state.cardIdx > 0) {
+          state.cardIdx--;
+          state.cardFlipped = false;
+          state.ruleDetailsOpen = false;
+          render();
+        }
+      };
+
+      el.querySelectorAll("[data-df]").forEach(b => b.addEventListener("click", () => {
+        state.deckFilter = b.getAttribute("data-df");
+        state.cardIdx = 0;
+        state.cardFlipped = false;
+        state.ruleDetailsOpen = false;
+        state.deckFinished = false;
+        render();
+      }));
+
+      el.querySelectorAll("[data-rsay]").forEach(b => b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        speak(b.getAttribute("data-rsay"), "", b);
+      }));
+
+      document.getElementById("btn-rule-more")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.ruleDetailsOpen = !state.ruleDetailsOpen;
+        render();
+      });
+
+      const activeCard = document.getElementById("active-learn-card");
+      if (activeCard) {
+        if (card.type === "word") {
+          activeCard.addEventListener("click", (e) => {
+            if (e.target.closest("button")) return;
+            state.cardFlipped = !state.cardFlipped;
+            render();
+          });
+        }
+        // Touch swipe left / right on iPhone
+        let touchX = 0, touchY = 0;
+        activeCard.addEventListener("touchstart", (e) => {
+          touchX = e.changedTouches[0].clientX;
+          touchY = e.changedTouches[0].clientY;
+        }, { passive: true });
+        activeCard.addEventListener("touchend", (e) => {
+          const dx = e.changedTouches[0].clientX - touchX;
+          const dy = e.changedTouches[0].clientY - touchY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0) goNext();
+            else goPrev();
+          }
+        }, { passive: true });
+      }
+
+      document.getElementById("card-say")?.addEventListener("click", (e) => { e.stopPropagation(); speak(card.tamil, card.script, e.currentTarget); });
+      document.getElementById("card-say-ex")?.addEventListener("click", (e) => { e.stopPropagation(); speak(card.example, "", e.currentTarget); });
+      document.getElementById("card-dir")?.addEventListener("click", () => { state.cardDir = isTa ? "en2ta" : "ta2en"; state.cardFlipped = false; render(); });
+      document.getElementById("card-flip")?.addEventListener("click", () => { state.cardFlipped = true; render(); });
+      document.getElementById("card-prev")?.addEventListener("click", goPrev);
+      document.getElementById("card-next")?.addEventListener("click", goNext);
+      document.getElementById("card-next-main")?.addEventListener("click", goNext);
+      document.getElementById("card-again")?.addEventListener("click", () => { rateCard(card.id, 1); goNext(); });
+      document.getElementById("card-gotit")?.addEventListener("click", () => { rateCard(card.id, 3); goNext(); });
+      document.getElementById("quick-exam")?.addEventListener("click", () => startExam(lvl.id));
+    }
+
+    // ==================== 10-QUESTION EXAM + 80% COMPLETION ====================
+    function renderExam(el, lvl) {
+      if (state.examLevelId !== lvl.id || !state.examQs.length) {
+        state.examLevelId = lvl.id;
+        state.examQs = buildExam(lvl);
+        state.examIdx = 0; state.examSel = null; state.examScore = 0;
+        state.examDone = false; state.examMissed = [];
+        state.examResults = new Array(state.examQs.length).fill(null);
+      }
+
+      const qs = state.examQs;
+
+      if (state.examDone) {
+        const pct = Math.round((state.examScore / qs.length) * 100);
+        const passed = pct >= PASS_PCT;
+        el.innerHTML = `
+          <div class="card stack" style="text-align:center;align-items:center;padding:28px 20px;gap:14px">
+            <div class="score-ring ${passed ? "pass" : "fail"}">
+              <span style="font-size:26px;line-height:1">${pct}%</span>
+              <span class="mono" style="font-size:12px;margin-top:2px">${state.examScore}/${qs.length}</span>
+            </div>
+
+            <div>
+              ${passed
+                ? `<span class="pill success" style="margin-bottom:8px">✓ Lesson ${lvl.id} Marked Complete</span>`
+                : `<span class="pill warning" style="margin-bottom:8px">Need ${PASS_PCT}% (8/10) to Complete</span>`}
+              <h2 class="h2">${passed ? "Awesome work!" : "Almost there!"}</h2>
+              <div class="muted" style="font-size:14px;margin-top:4px">
+                ${passed
+                  ? (state.examJustPassed ? "You passed the 10-question exam (+50 XP) and can review this lesson anytime." : "Level " + lvl.id + " is complete! Review it anytime on the Review page.")
+                  : `You got ${state.examScore} out of ${qs.length}. Review the missed items below and try again.`}
+              </div>
+            </div>
+
+            ${state.examMissed.length ? `
+              <div class="stack" style="width:100%;text-align:left;gap:8px;margin-top:4px">
+                <div class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase">Review Missed (${state.examMissed.length})</div>
+                ${state.examMissed.map(x => `
+                  <div style="padding:12px;border-radius:12px;background:var(--surface-alt);font-size:13.5px">
+                    <div style="font-weight:700">${esc(x.prompt)}</div>
+                    <div style="color:var(--success);font-weight:700;margin-top:4px">✓ ${esc(x.options[x.answerIndex])}</div>
+                    <div class="muted" style="font-size:12.5px;margin-top:2px">${esc(x.explanation)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <div class="stack" style="width:100%;max-width:320px;gap:8px;margin-top:6px">
+              ${passed && lvl.id < 19 ? `<button id="ex-nextl" class="btn primary">Start Level ${lvl.id + 1} →</button>` : ""}
+              <button id="ex-retry" class="btn ${passed && lvl.id < 19 ? "" : "primary"}">Retake 10-Question Exam</button>
+              <div class="row" style="justify-content:center">
+                <button id="ex-cards" class="btn sm ghost">Study Cards</button>
+                <button id="ex-review" class="btn sm ghost">Open Review Page</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById("ex-nextl")?.addEventListener("click", () => selectLevel(lvl.id + 1, "cards"));
+        document.getElementById("ex-retry")?.addEventListener("click", () => startExam(lvl.id));
+        document.getElementById("ex-cards")?.addEventListener("click", () => selectLevel(lvl.id, "cards"));
+        document.getElementById("ex-review")?.addEventListener("click", () => switchGlobal("review", lvl.id));
+        return;
+      }
+
+      const q = qs[state.examIdx];
+      const ans = state.examSel !== null;
+      const ok = ans && state.examSel === q.answerIndex;
+
+      el.innerHTML = `
+        <div class="card stack" style="gap:14px">
+          <div class="between">
+            <div class="row" style="gap:6px">
+              <span class="mono" style="font-size:12.5px;font-weight:700">Q ${state.examIdx + 1}/${qs.length}</span>
+              <span class="pill">${esc(q.kind)}</span>
+            </div>
+            <span class="pill primary mono">Score ${state.examScore} · Pass ≥ 8</span>
+          </div>
+
+          <div class="exam-dots" aria-label="Exam progress">
+            ${qs.map((_, i) => {
+              let cls = "";
+              if (state.examResults[i] === true) cls = "ok";
+              else if (state.examResults[i] === false) cls = "bad";
+              else if (i === state.examIdx) cls = "current";
+              return `<div class="exam-dot ${cls}"></div>`;
+            }).join("")}
+          </div>
+
+          <div class="stack" style="gap:6px;padding:4px 0">
+            <div style="font-size:18px;font-weight:800;line-height:1.3">${esc(q.prompt)}</div>
+            ${q.sayText ? `
+              <div class="row">
+                ${progress.showScript && q.promptScript ? `<span style="font-size:18px;color:var(--primary);font-weight:600">${esc(q.promptScript)}</span>` : ""}
+                <button id="ex-say" class="btn sm ghost">🔊 Listen</button>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="quiz-grid">
+            ${q.options.map((o, i) => {
+              let c = "";
+              if (ans) {
+                if (i === q.answerIndex) c = "correct";
+                else if (i === state.examSel) c = "wrong";
+                else c = "dim";
+              }
+              return `<button class="q-opt ${c}" data-qopt="${i}" ${ans ? "disabled" : ""}><span class="q-letter">${String.fromCharCode(65 + i)}</span><span>${esc(o)}</span></button>`;
+            }).join("")}
+          </div>
+
+          ${ans ? `
+            <div class="callout ${ok ? "ok" : "bad"}" style="flex-direction:column;gap:4px">
+              <strong style="color:${ok ? "var(--success)" : "var(--error)"}">${ok ? "✓ Correct! (+10 XP)" : `✗ Correct answer: ${esc(q.options[q.answerIndex])}`}</strong>
+              <div>${esc(q.explanation)}</div>
+            </div>
+            <button id="ex-next" class="btn primary" style="width:100%">${state.examIdx < qs.length - 1 ? "Next Question →" : "Finish Exam & See Score →"}</button>
+          ` : ""}
+        </div>
+      `;
+
+      document.getElementById("ex-say")?.addEventListener("click", (e) => speak(q.sayText, q.sayScript, e.currentTarget));
+
+      el.querySelectorAll("[data-qopt]").forEach(b => b.addEventListener("click", () => {
+        const i = Number(b.getAttribute("data-qopt"));
+        state.examSel = i;
+        const correct = i === q.answerIndex;
+        state.examResults[state.examIdx] = correct;
+        if (correct) {
+          state.examScore++;
+          progress.xp += 10;
+          saveProgress();
+          syncChrome();
+        } else {
+          state.examMissed.push(q);
+        }
+        render();
+      }));
+
+      document.getElementById("ex-next")?.addEventListener("click", () => {
+        if (state.examIdx < qs.length - 1) {
+          state.examIdx++;
+          state.examSel = null;
+        } else {
+          state.examDone = true;
+          const pct = Math.round((state.examScore / qs.length) * 100);
+          const prevExam = progress.examBest[lvl.id] || { score: 0, pct: 0 };
+          if (pct >= prevExam.pct) {
+            progress.examBest[lvl.id] = { score: Math.max(prevExam.score, state.examScore), pct };
+          }
+          if (state.examScore > (progress.quizBest[lvl.id] || 0)) {
+            progress.quizBest[lvl.id] = state.examScore;
+          }
+          if (pct >= PASS_PCT) {
+            const alreadyDone = isLevelComplete(lvl.id);
+            const prevComp = progress.completedLevels[lvl.id] || {};
+            progress.completedLevels[lvl.id] = {
+              passed: true,
+              bestScore: Math.max(prevComp.bestScore || 0, state.examScore),
+              bestPct: Math.max(prevComp.bestPct || 0, pct),
+              completedAt: prevComp.completedAt || Date.now()
+            };
+            progress.studiedLevels[lvl.id] = true;
+            if (!alreadyDone) {
+              progress.xp += 50;
+              state.examJustPassed = true;
+            }
+          }
+          saveProgress();
+          syncChrome();
+        }
+        render();
+      });
+    }
+
+    // ==================== DEDICATED LESSON REVIEW PAGE ====================
+    function renderReview(m) {
+      // Single-lesson Review Sheet
+      if (state.reviewLevelId !== null) {
+        renderLessonReviewDetail(m, getLevel(state.reviewLevelId));
+        return;
+      }
+
+      const doneCount = CURRICULUM.filter(l => isLevelComplete(l.id)).length;
+      const donePct = Math.round((doneCount / CURRICULUM.length) * 100);
+      const dueCount = getDueCards().length;
+
+      let filtered = CURRICULUM;
+      if (state.reviewFilter === "completed") filtered = CURRICULUM.filter(l => isLevelComplete(l.id));
+      else if (state.reviewFilter === "incomplete") filtered = CURRICULUM.filter(l => !isLevelComplete(l.id));
+
+      m.innerHTML = `
+        <div class="stack">
+          <div class="between">
+            <div>
+              <h1 class="h2">Lesson Review</h1>
+              <div class="muted" style="font-size:13px">Revisit any lesson's cards, key rules, or exam anytime</div>
+            </div>
+            <span class="pill ${doneCount ? "success" : "primary"} mono">${doneCount}/19 Complete</span>
+          </div>
+
+          <div class="pbar"><div class="pbar-fill done" style="width:${donePct}%"></div></div>
+
+          <div class="filter-row">
+            <button class="f-pill ${state.reviewFilter==="all"?"active":""}" data-rf="all">All Lessons (19)</button>
+            <button class="f-pill ${state.reviewFilter==="completed"?"active":""}" data-rf="completed">✓ Completed (${doneCount})</button>
+            <button class="f-pill ${state.reviewFilter==="incomplete"?"active":""}" data-rf="incomplete">Remaining (${19 - doneCount})</button>
+            <button class="f-pill ${state.reviewFilter==="srs"?"active":""}" data-rf="srs">↻ SRS Mix (${dueCount})</button>
+          </div>
+
+          <div id="review-body"></div>
+        </div>
+      `;
+
+      m.querySelectorAll("[data-rf]").forEach(b => b.addEventListener("click", () => {
+        state.reviewFilter = b.getAttribute("data-rf");
+        if (state.reviewFilter === "srs") {
+          state.srsQueue = getDueCards();
+          state.srsIdx = 0; state.srsFlipped = false; state.srsDone = 0;
+        }
+        render();
+      }));
+
+      const body = document.getElementById("review-body");
+      if (state.reviewFilter === "srs") {
+        renderSRS(body);
+        return;
+      }
+
+      if (!filtered.length) {
+        body.innerHTML = `
+          <div class="card stack" style="text-align:center;align-items:center;padding:28px 18px">
+            <div class="muted" style="font-size:14px">
+              ${state.reviewFilter === "completed"
+                ? "No lessons completed yet. Score 80% (8/10) on any lesson's exam to mark it complete!"
+                : "You've completed all 19 lessons!"}
+            </div>
+            <button id="rev-go-learn" class="btn primary sm">Go to Level ${state.levelId} →</button>
+          </div>
+        `;
+        document.getElementById("rev-go-learn")?.addEventListener("click", () => selectLevel(state.levelId, "cards"));
+        return;
+      }
+
+      body.innerHTML = `
+        <div class="review-grid">
+          ${filtered.map(l => {
+            const done = isLevelComplete(l.id);
+            const best = getBestPct(l.id);
+            const seen = getLevelSeenStats(l);
+            return `
+              <button class="card stack" style="text-align:left;gap:10px;padding:16px" data-rlvl="${l.id}">
+                <div class="between" style="width:100%">
+                  <span class="pill primary mono">L${l.id}</span>
+                  ${done
+                    ? `<span class="pill success mono">✓ ${best}%</span>`
+                    : (best !== null ? `<span class="pill warning mono">Best ${best}%</span>` : `<span class="pill mono">${seen.seen}/${seen.total} cards</span>`)}
+                </div>
+                <div style="font-weight:700;font-size:15.5px;line-height:1.25">${esc(l.title)}</div>
+                <div class="between" style="width:100%;font-size:12.5px">
+                  <span class="muted">${l.flashcards.length} words · ${l.sections.length} rules</span>
+                  <span style="color:var(--primary);font-weight:600">Review →</span>
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      body.querySelectorAll("[data-rlvl]").forEach(b => b.addEventListener("click", () => {
+        state.reviewLevelId = Number(b.getAttribute("data-rlvl"));
+        state.reviewSubTab = "words";
+        state.reviewExpandedWord = null;
+        state.reviewOpenRule = 0;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }));
     }
 
+    function renderLessonReviewDetail(m, lvl) {
+      const done = isLevelComplete(lvl.id);
+      const best = getBestPct(lvl.id);
+
+      m.innerHTML = `
+        <div class="stack" style="gap:12px">
+          <div class="between">
+            <button id="rev-back" class="btn sm">← All Lessons</button>
+            ${done
+              ? `<span class="pill success">✓ Complete · Best ${best}%</span>`
+              : (best !== null ? `<span class="pill warning">Best Exam: ${best}%</span>` : `<span class="pill">Not completed yet</span>`)}
+          </div>
+
+          <div class="card stack" style="gap:12px;padding:16px">
+            <div>
+              <div class="muted mono" style="font-size:11.5px">LEVEL ${lvl.id} REVIEW</div>
+              <h1 class="level-title" style="margin-top:2px">${esc(lvl.title)}</h1>
+            </div>
+            <div class="callout" style="padding:10px 12px;font-size:13.5px">
+              <span>💡</span><div><strong>Core Rule:</strong> ${esc(lvl.keyTakeaway)}</div>
+            </div>
+            <div class="row">
+              <button id="rev-study-cards" class="btn sm primary">🃏 Study Flip Cards</button>
+              <button id="rev-take-exam" class="btn sm">📝 Take 10Q Exam</button>
+            </div>
+          </div>
+
+          <div class="seg-bar" role="tablist">
+            <button class="seg-btn ${state.reviewSubTab==="words"?"active":""}" data-rstab="words">
+              <span>Words</span><span class="seg-cnt mono">${lvl.flashcards.length}</span>
+            </button>
+            <button class="seg-btn ${state.reviewSubTab==="rules"?"active":""}" data-rstab="rules">
+              <span>Key Rules</span><span class="seg-cnt mono">${lvl.sections.length}</span>
+            </button>
+            <button class="seg-btn ${state.reviewSubTab==="sentences"?"active":""}" data-rstab="sentences">
+              <span>Examples</span><span class="seg-cnt mono">${lvl.sentences.length}</span>
+            </button>
+          </div>
+
+          <div id="rev-detail-body"></div>
+        </div>
+      `;
+
+      document.getElementById("rev-back")?.addEventListener("click", () => {
+        state.reviewLevelId = null;
+        render();
+      });
+      document.getElementById("rev-study-cards")?.addEventListener("click", () => selectLevel(lvl.id, "cards", "words"));
+      document.getElementById("rev-take-exam")?.addEventListener("click", () => startExam(lvl.id));
+      m.querySelectorAll("[data-rstab]").forEach(b => b.addEventListener("click", () => {
+        state.reviewSubTab = b.getAttribute("data-rstab");
+        render();
+      }));
+
+      const body = document.getElementById("rev-detail-body");
+
+      if (state.reviewSubTab === "words") {
+        body.innerHTML = `
+          <div class="stack" style="gap:10px">
+            <div class="between">
+              <span class="muted" style="font-size:12.5px">Tap any card to hear Tamil & see example</span>
+              <button id="rev-hide-en" class="btn sm ghost">${state.reviewHideEn ? "Show English" : "Hide English (Quiz Self)"}</button>
+            </div>
+            <div class="review-word-grid">
+              ${lvl.flashcards.map((c, idx) => {
+                const open = state.reviewExpandedWord === idx;
+                return `
+                  <div class="review-word-card" data-rw="${idx}">
+                    <div class="between" style="align-items:flex-start">
+                      <div>
+                        <div style="font-weight:800;font-size:16px">${esc(c.tamil)}</div>
+                        ${progress.showScript && c.script ? `<div style="color:var(--primary);font-size:14px;font-weight:600">${esc(c.script)}</div>` : ""}
+                      </div>
+                      <button class="btn sm ghost" data-rwsay="${idx}" style="min-height:30px;padding:3px 9px">🔊</button>
+                    </div>
+                    ${(!state.reviewHideEn || open)
+                      ? `<div style="font-size:14px;font-weight:600;color:var(--text)">${esc(c.english)}</div>`
+                      : `<div class="muted" style="font-size:12.5px">Tap to reveal meaning</div>`}
+                    ${open && c.example ? `
+                      <div style="padding:8px 10px;border-radius:9px;background:var(--surface-alt);font-size:12.5px;margin-top:2px">
+                        <div style="font-weight:700">${esc(c.example)}</div>
+                        <div class="muted">${esc(c.exampleEn)}</div>
+                      </div>
+                    ` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+        document.getElementById("rev-hide-en")?.addEventListener("click", () => {
+          state.reviewHideEn = !state.reviewHideEn;
+          state.reviewExpandedWord = null;
+          render();
+        });
+        body.querySelectorAll("[data-rwsay]").forEach(b => b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const c = lvl.flashcards[Number(b.getAttribute("data-rwsay"))];
+          speak(c.tamil, c.script, b);
+        }));
+        body.querySelectorAll("[data-rw]").forEach(el => el.addEventListener("click", () => {
+          const idx = Number(el.getAttribute("data-rw"));
+          const c = lvl.flashcards[idx];
+          state.reviewExpandedWord = state.reviewExpandedWord === idx ? null : idx;
+          speak(c.tamil, c.script);
+          render();
+        }));
+      } else if (state.reviewSubTab === "rules") {
+        body.innerHTML = `
+          <div class="stack" style="gap:9px">
+            <div class="muted" style="font-size:12.5px">Tap any rule card to expand its explanation & reference table</div>
+            ${lvl.sections.map((sec, i) => {
+              const open = state.reviewOpenRule === i;
+              return `
+                <div class="acc-card">
+                  <button class="acc-head" data-acc="${i}">
+                    <span><span class="muted mono" style="margin-right:6px">${i + 1}.</span>${esc(sec.heading)}</span>
+                    <span class="muted" style="font-size:12px">${open ? "▲" : "▼"}</span>
+                  </button>
+                  ${open ? `
+                    <div class="acc-body">
+                      ${sec.formula ? `<div class="rule-formula mono">${esc(sec.formula)}</div>` : ""}
+                      ${sec.explanation ? `<div style="font-size:13.5px;color:var(--muted)">${esc(sec.explanation)}</div>` : ""}
+                      ${sec.bullets?.length ? `<ul class="bullets">${sec.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+                      ${(sec.tables || []).map(tbl => {
+                        const tCols = (tbl.headers || []).map((h, ci) => /tamil|pronoun|ending|post-position|word|phrase|verb|case|form|number/i.test(h) && !/english|meaning|context|usage/i.test(h) ? ci : -1).filter(x => x >= 0);
+                        return `
+                          <div>
+                            ${tbl.caption ? `<div class="muted" style="font-size:12px;font-weight:600;margin-bottom:4px">${esc(tbl.caption)}</div>` : ""}
+                            <div class="tbl-wrap"><table>
+                              <thead><tr>${(tbl.headers || []).map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+                              <tbody>${(tbl.rows || []).map(r => `<tr>${r.map((c, ci) => tCols.includes(ci)
+                                ? `<td><button class="speak-link" data-tsay="${esc(c)}"><span>${esc(c)}</span><span style="opacity:.55;font-size:12px">🔊</span></button></td>`
+                                : `<td class="muted">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+                            </table></div>
+                          </div>
+                        `;
+                      }).join("")}
+                      ${sec.tip ? `<div class="callout tip" style="font-size:13px"><span>⚡</span><div><strong>Tip:</strong> ${esc(sec.tip)}</div></div>` : ""}
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+        body.querySelectorAll("[data-acc]").forEach(b => b.addEventListener("click", () => {
+          const i = Number(b.getAttribute("data-acc"));
+          state.reviewOpenRule = state.reviewOpenRule === i ? -1 : i;
+          render();
+        }));
+        body.querySelectorAll("[data-tsay]").forEach(b => b.addEventListener("click", () => speak(b.getAttribute("data-tsay"), "", b)));
+      } else {
+        body.innerHTML = `
+          <div class="stack" style="gap:9px">
+            ${lvl.sentences.map(s => `
+              <div class="card stack" style="gap:6px;padding:15px">
+                <div class="between">
+                  <span class="pill primary mono">${esc(s.pattern)}</span>
+                  <button class="btn sm ghost" data-ssay="${esc(s.tamil)}" data-sscr="${esc(s.script || "")}">🔊 Listen</button>
+                </div>
+                <div style="font-weight:800;font-size:17px">${esc(s.tamil)}</div>
+                ${progress.showScript && s.script ? `<div style="color:var(--primary);font-size:15px">${esc(s.script)}</div>` : ""}
+                <div class="muted" style="font-size:14px">${esc(s.english)}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        body.querySelectorAll("[data-ssay]").forEach(b => b.addEventListener("click", () => speak(b.getAttribute("data-ssay"), b.getAttribute("data-sscr"), b)));
+      }
+    }
+
+    // ==================== QUICK SRS MIX (INSIDE REVIEW) ====================
+    function renderSRS(el) {
+      const q = state.srsQueue;
+      if (!q.length || state.srsIdx >= q.length) {
+        el.innerHTML = `
+          <div class="card stack" style="text-align:center;align-items:center;padding:30px 20px">
+            <div class="score-ring pass" style="width:72px;height:72px;font-size:26px">✓</div>
+            <h2 class="h2">SRS Mix Clear!</h2>
+            <div class="muted">${state.srsDone ? `Reviewed ${state.srsDone} cards this session.` : "Shuffle 15 random cards across all levels below."}</div>
+            <div class="row" style="margin-top:6px">
+              <button id="srs-mix" class="btn primary">Shuffle 15 Random Cards</button>
+              <button id="srs-back" class="btn">Back to Lessons</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("srs-mix")?.addEventListener("click", () => {
+          state.srsQueue = shuffleList(getAllCards()).slice(0, 15);
+          state.srsIdx = 0; state.srsFlipped = false; render();
+        });
+        document.getElementById("srs-back")?.addEventListener("click", () => { state.reviewFilter = "all"; render(); });
+        return;
+      }
+
+      const c = q[state.srsIdx];
+      el.innerHTML = `
+        <div class="stack">
+          <div class="between">
+            <span class="mono muted" style="font-size:12.5px">Card ${state.srsIdx + 1} of ${q.length}</span>
+            <span class="pill primary">L${c.levelId} · ${esc(c.levelTitle)}</span>
+          </div>
+          <div class="pbar"><div class="pbar-fill" style="width:${(state.srsIdx / q.length) * 100}%"></div></div>
+          <div class="deck-stage">
+            <div class="learn-card word-card" id="srs-card">
+              <div class="muted" style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em">Say in Spoken Tamil</div>
+              <div class="word-center">
+                ${!state.srsFlipped ? `
+                  <div class="fc-meaning">${esc(c.english)}</div>
+                ` : `
+                  <div class="muted" style="font-size:13px">${esc(c.english)}</div>
+                  <div class="fc-big">${esc(c.tamil)}</div>
+                  ${progress.showScript && c.script ? `<div class="fc-script">${esc(c.script)}</div>` : ""}
+                  ${c.phonetic ? `<div class="fc-phonetic mono">[ ${esc(c.phonetic)} ]</div>` : ""}
+                  <button id="srs-say" class="btn sm">🔊 Listen</button>
+                  ${c.example ? `<div class="example-box"><div style="font-weight:700;font-size:13.5px">${esc(c.example)}</div><div class="muted" style="font-size:12.5px">${esc(c.exampleEn)}</div></div>` : ""}
+                `}
+              </div>
+              <span class="tap-hint">${state.srsFlipped ? "Rate how well you knew it" : "Tap card to reveal"}</span>
+            </div>
+          </div>
+          ${state.srsFlipped ? `
+            <div class="rate-grid">
+              <button class="rate-btn" data-sr="1"><div class="r-title" style="color:var(--error)">Again</div></button>
+              <button class="rate-btn" data-sr="2"><div class="r-title" style="color:var(--warning)">Hard</div></button>
+              <button class="rate-btn" data-sr="3"><div class="r-title" style="color:var(--primary)">Good</div></button>
+              <button class="rate-btn" data-sr="4"><div class="r-title" style="color:var(--success)">Mastered</div></button>
+            </div>
+          ` : `<button id="srs-rev" class="btn primary" style="width:100%">Reveal Answer</button>`}
+        </div>
+      `;
+      document.getElementById("srs-card")?.addEventListener("click", (e) => { if (e.target.closest("button")) return; state.srsFlipped = !state.srsFlipped; render(); });
+      document.getElementById("srs-rev")?.addEventListener("click", () => { state.srsFlipped = true; render(); });
+      document.getElementById("srs-say")?.addEventListener("click", (e) => { e.stopPropagation(); speak(c.tamil, c.script, e.currentTarget); });
+      el.querySelectorAll("[data-sr]").forEach(b => b.addEventListener("click", () => {
+        const rating = Number(b.getAttribute("data-sr"));
+        rateCard(c.id, rating);
+        if (rating === 1) state.srsQueue.splice(Math.min(state.srsQueue.length, state.srsIdx + 3), 0, c);
+        state.srsIdx++; state.srsDone++; state.srsFlipped = false; render();
+      }));
+    }
+
+    // ==================== SOV SENTENCE BUILDER ====================
     function renderBuilder(el, lvl) {
       const sents = lvl.sentences;
       if (state.sbIdx >= sents.length) state.sbIdx = 0;
@@ -984,10 +2179,10 @@
 
           <div class="between" style="padding-top:8px;border-top:1px solid var(--border)">
             <div class="row">
-              ${sents.map((x, i) => `<button class="btn sm ${i===state.sbIdx?"primary":progress.solvedSentences[x.id]?"success":""}" data-jsb="${i}">${i+1}</button>`).join("")}
+              ${sents.map((x, i) => `<button class="btn sm ${i===state.sbIdx?"primary":progress.solvedSentences[x.id]?"success-soft":""}" data-jsb="${i}">${i+1}</button>`).join("")}
             </div>
             ${state.sbChecked === "ok"
-              ? `<button id="sb-next" class="btn primary">${state.sbIdx < sents.length - 1 ? "Next Puzzle →" : "Take Quiz →"}</button>`
+              ? `<button id="sb-next" class="btn primary">${state.sbIdx < sents.length - 1 ? "Next Puzzle →" : "Take 10Q Exam →"}</button>`
               : `<button id="sb-chk" class="btn primary" ${state.sbAvail.length?"disabled":""}>Check Order</button>`}
           </div>
         </div>
@@ -1014,151 +2209,13 @@
       });
       document.getElementById("sb-say")?.addEventListener("click", (e) => speak(s.tamil, s.script, e.currentTarget));
       document.getElementById("sb-next")?.addEventListener("click", () => {
-        if (state.sbIdx < sents.length - 1) { state.sbIdx++; initSB(); }
-        else { state.tab = "quiz"; state.qIdx = 0; state.qSel = null; state.qScore = 0; state.qDone = false; state.qMissed = []; }
-        render();
+        if (state.sbIdx < sents.length - 1) { state.sbIdx++; initSB(); render(); }
+        else { startExam(lvl.id); }
       });
       el.querySelectorAll("[data-jsb]").forEach(b => b.addEventListener("click", () => { state.sbIdx = Number(b.getAttribute("data-jsb")); initSB(); render(); }));
     }
 
-    function renderQuiz(el, lvl) {
-      const qs = lvl.quiz;
-      if (state.qDone) {
-        const pct = Math.round((state.qScore / qs.length) * 100);
-        el.innerHTML = `
-          <div class="card stack" style="text-align:center;align-items:center;padding:28px 20px">
-            <div class="pill ${pct>=80?"success":"primary"} mono" style="font-size:22px;padding:10px 20px">${pct}%</div>
-            <h3 class="h2">Level ${lvl.id} Quiz Complete!</h3>
-            <div class="muted">You scored <strong>${state.qScore} / ${qs.length}</strong></div>
-            ${state.qMissed.length ? `
-              <div class="stack" style="width:100%;text-align:left;margin-top:8px">
-                ${state.qMissed.map(x => `
-                  <div style="padding:11px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);font-size:13px">
-                    <div style="font-weight:600">${esc(x.prompt)}</div>
-                    <div style="color:var(--success);font-weight:700;margin-top:3px">✓ ${esc(x.options[x.answerIndex])}</div>
-                    <div class="muted" style="margin-top:2px">${esc(x.explanation)}</div>
-                  </div>
-                `).join("")}
-              </div>
-            ` : ""}
-            <div class="row" style="margin-top:8px">
-              <button id="q-retry" class="btn">Retake</button>
-              ${lvl.id < 19 ? `<button id="q-nextl" class="btn primary">Start Level ${lvl.id+1} →</button>` : ""}
-            </div>
-          </div>
-        `;
-        document.getElementById("q-retry")?.addEventListener("click", () => { state.qIdx=0; state.qSel=null; state.qScore=0; state.qDone=false; state.qMissed=[]; render(); });
-        document.getElementById("q-nextl")?.addEventListener("click", () => selectLevel(lvl.id + 1));
-        return;
-      }
-
-      const q = qs[state.qIdx];
-      const ans = state.qSel !== null;
-      const ok = ans && state.qSel === q.answerIndex;
-      el.innerHTML = `
-        <div class="card stack">
-          <div class="between"><span class="mono" style="font-size:12px;font-weight:700">Question ${state.qIdx+1}/${qs.length}</span><span class="mono muted" style="font-size:12px">Score: ${state.qScore}</span></div>
-          <div class="pbar"><div class="pbar-fill" style="width:${((state.qIdx+(ans?1:0))/qs.length)*100}%"></div></div>
-          <div style="font-size:17px;font-weight:700">${esc(q.prompt)}</div>
-          <div class="quiz-grid">
-            ${q.options.map((o, i) => {
-              let c = "";
-              if (ans) { if (i === q.answerIndex) c = "correct"; else if (i === state.qSel) c = "wrong"; else c = "dim"; }
-              return `<button class="q-opt ${c}" data-qopt="${i}" ${ans?"disabled":""}><span class="q-letter">${String.fromCharCode(65+i)}</span><span>${esc(o)}</span></button>`;
-            }).join("")}
-          </div>
-          ${ans ? `
-            <div class="callout ${ok?"ok":"bad"}" style="flex-direction:column;gap:4px">
-              <strong style="color:${ok?"var(--success)":"var(--error)"}">${ok ? "✓ Correct! (+10 XP)" : `✗ Answer: ${esc(q.options[q.answerIndex])}`}</strong>
-              <div>${esc(q.explanation)}</div>
-            </div>
-            <button id="q-next" class="btn primary" style="align-self:flex-end">${state.qIdx < qs.length - 1 ? "Next Question →" : "See Results →"}</button>
-          ` : ""}
-        </div>
-      `;
-      el.querySelectorAll("[data-qopt]").forEach(b => b.addEventListener("click", () => {
-        const i = Number(b.getAttribute("data-qopt"));
-        state.qSel = i;
-        if (i === q.answerIndex) { state.qScore++; progress.xp += 10; saveProgress(); syncChrome(); }
-        else state.qMissed.push(q);
-        render();
-      }));
-      document.getElementById("q-next")?.addEventListener("click", () => {
-        if (state.qIdx < qs.length - 1) { state.qIdx++; state.qSel = null; }
-        else {
-          state.qDone = true;
-          if (state.qScore > (progress.quizBest[lvl.id] || 0)) { progress.quizBest[lvl.id] = state.qScore; saveProgress(); syncChrome(); }
-        }
-        render();
-      });
-    }
-
-    function renderSRS(m) {
-      const q = state.srsQueue;
-      if (!q.length || state.srsIdx >= q.length) {
-        m.innerHTML = `
-          <div class="card stack" style="text-align:center;align-items:center;padding:32px 20px">
-            <div class="pill success" style="font-size:20px;padding:10px 18px">✓</div>
-            <h2 class="h2">Daily Review Clear!</h2>
-            <div class="muted">${state.srsDone ? `Reviewed ${state.srsDone} cards this session.` : "Study a level or shuffle all 292 cards below."}</div>
-            <div class="row" style="margin-top:8px">
-              <button id="srs-mix" class="btn primary">Shuffle 15 Random Cards</button>
-              <button id="srs-back" class="btn">Back to Level ${state.levelId}</button>
-            </div>
-          </div>
-        `;
-        document.getElementById("srs-mix")?.addEventListener("click", () => {
-          state.srsQueue = getAllCards().sort(() => Math.random() - 0.5).slice(0, 15);
-          state.srsIdx = 0; state.srsFlipped = false; render();
-        });
-        document.getElementById("srs-back")?.addEventListener("click", () => selectLevel(state.levelId));
-        return;
-      }
-      const c = q[state.srsIdx];
-      m.innerHTML = `
-        <div class="stack">
-          <div class="between">
-            <div><h2 class="h2">Daily SRS Review</h2><div class="muted" style="font-size:12px">Card ${state.srsIdx+1} of ${q.length}</div></div>
-            <span class="pill primary">L${c.levelId} · ${esc(c.levelTitle)}</span>
-          </div>
-          <div class="pbar"><div class="pbar-fill" style="width:${(state.srsIdx/q.length)*100}%"></div></div>
-          <div class="flashcard" id="srs-card">
-            ${!state.srsFlipped ? `
-              <div class="muted" style="font-size:12px;text-transform:uppercase;margin-bottom:8px">Say in Spoken Tamil</div>
-              <div class="fc-big">${esc(c.english)}</div>
-              <div class="muted" style="font-size:12px;margin-top:12px">Tap card to reveal</div>
-            ` : `
-              <div class="stack" style="align-items:center;width:100%;max-width:460px">
-                <div class="muted" style="font-size:13px">${esc(c.english)}</div>
-                <div class="fc-big">${esc(c.tamil)}</div>
-                ${progress.showScript && c.script ? `<div class="fc-script" style="margin-top:0">${esc(c.script)}</div>` : ""}
-                ${c.phonetic ? `<div class="fc-phonetic mono" style="margin-top:0">[ ${esc(c.phonetic)} ]</div>` : ""}
-                <button id="srs-say" class="btn sm">🔊 Listen</button>
-                ${c.example ? `<div style="width:100%;text-align:left;padding:11px;border-radius:10px;background:var(--surface-alt);font-size:13px"><strong>${esc(c.example)}</strong><div class="muted">${esc(c.exampleEn)}</div></div>` : ""}
-              </div>
-            `}
-          </div>
-          ${state.srsFlipped ? `
-            <div class="rate-grid">
-              <button class="rate-btn" data-sr="1"><div class="r-title" style="color:var(--error)">Again</div></button>
-              <button class="rate-btn" data-sr="2"><div class="r-title" style="color:var(--warning)">Hard</div></button>
-              <button class="rate-btn" data-sr="3"><div class="r-title" style="color:var(--primary)">Good</div></button>
-              <button class="rate-btn" data-sr="4"><div class="r-title" style="color:var(--success)">Mastered</div></button>
-            </div>
-          ` : `<button id="srs-rev" class="btn primary" style="width:100%">Reveal Answer</button>`}
-        </div>
-      `;
-      document.getElementById("srs-card")?.addEventListener("click", (e) => { if (e.target.closest("button")) return; state.srsFlipped = !state.srsFlipped; render(); });
-      document.getElementById("srs-rev")?.addEventListener("click", () => { state.srsFlipped = true; render(); });
-      document.getElementById("srs-say")?.addEventListener("click", (e) => { e.stopPropagation(); speak(c.tamil, c.script, e.currentTarget); });
-      m.querySelectorAll("[data-sr]").forEach(b => b.addEventListener("click", () => {
-        const rating = Number(b.getAttribute("data-sr"));
-        rateCard(c.id, rating);
-        if (rating === 1) state.srsQueue.splice(Math.min(state.srsQueue.length, state.srsIdx + 3), 0, c);
-        state.srsIdx++; state.srsDone++; state.srsFlipped = false; render();
-      }));
-    }
-
+    // ==================== VERB CONJUGATOR LAB ====================
     function buildConj(v, p, tid) {
       const t = v[tid], neu = p.id === "adhu";
       let full = "", script = "", parts = [];
@@ -1189,7 +2246,7 @@
 
       m.innerHTML = `
         <div class="stack">
-          <div><h2 class="h2">Verb Conjugator Lab</h2><div class="muted" style="font-size:13.5px">Mix 8 core verbs × 6 tenses × 9 pronouns (Stem + Tense + Person).</div></div>
+          <div><h1 class="h2">Verb Conjugator</h1><div class="muted" style="font-size:13px">Mix 8 verbs × 6 tenses × 9 pronouns</div></div>
           <div class="card stack">
             <div>
               <div class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:6px">1. Verb</div>
@@ -1240,6 +2297,7 @@
       m.querySelectorAll("[data-csay]").forEach(b => b.addEventListener("click", () => speak(b.getAttribute("data-csay"), b.getAttribute("data-cscr"), b)));
     }
 
+    // ==================== COLLAPSIBLE CHEAT SHEET ====================
     function renderCheatSheet(m) {
       const blocks = [
         { title: "1. Pronouns, Possessives & Verb Endings", h: ["Pronoun","Meaning","Possessive","Ending","Present 'be'"], rows: [
@@ -1272,58 +2330,82 @@
         ]}
       ];
       m.innerHTML = `
-        <div class="stack">
-          <div><h2 class="h2">Spoken Tamil Cheat Sheet</h2><div class="muted" style="font-size:13.5px">Tap any Tamil word to hear pronunciation.</div></div>
-          ${blocks.map(b => `
-            <section class="card">
-              <h3 class="h3">${esc(b.title)}</h3>
-              <div class="tbl-wrap"><table>
-                <thead><tr>${b.h.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead>
-                <tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i===0 ? `<td><button class="speak-link" style="color:var(--primary)" data-chsay="${esc(c)}">${esc(c)} 🔊</button></td>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
-              </table></div>
-            </section>
-          `).join("")}
+        <div class="stack" style="gap:10px">
+          <div><h1 class="h2">Quick Cheat Sheet</h1><div class="muted" style="font-size:13px">Tap any section to expand, tap Tamil words to hear them</div></div>
+          ${blocks.map((b, i) => {
+            const open = state.cheatOpen === i;
+            return `
+              <div class="acc-card">
+                <button class="acc-head" data-chacc="${i}">
+                  <span>${esc(b.title)}</span>
+                  <span class="muted" style="font-size:12px">${open ? "▲" : "▼"}</span>
+                </button>
+                ${open ? `
+                  <div class="acc-body">
+                    <div class="tbl-wrap" style="margin-top:0"><table>
+                      <thead><tr>${b.h.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead>
+                      <tbody>${b.rows.map(r => `<tr>${r.map((c, ci) => ci===0 ? `<td><button class="speak-link" style="color:var(--primary)" data-chsay="${esc(c)}">${esc(c)} 🔊</button></td>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+                    </table></div>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
         </div>
       `;
+      m.querySelectorAll("[data-chacc]").forEach(b => b.addEventListener("click", () => {
+        const i = Number(b.getAttribute("data-chacc"));
+        state.cheatOpen = state.cheatOpen === i ? -1 : i;
+        render();
+      }));
       m.querySelectorAll("[data-chsay]").forEach(b => b.addEventListener("click", () => speak(b.getAttribute("data-chsay"), "", b)));
     }
 
+    // ==================== ALL 19 LEVELS ROADMAP ====================
     function renderRoadmap(m) {
       const phases = [], map = new Map();
       for (const l of CURRICULUM) { if (!map.has(l.phase)) { map.set(l.phase, []); phases.push(l.phase); } map.get(l.phase).push(l); }
       const all = getAllCards();
-      const mast = all.filter(c => (progress.srs[c.id]?.box || 0) >= 3).length;
-      const totSb = CURRICULUM.reduce((a, l) => a + l.sentences.length, 0);
+      const seenTotal = all.filter(c => progress.seenCards[c.id] || progress.srs[c.id]).length;
+      const doneCount = CURRICULUM.filter(l => isLevelComplete(l.id)).length;
       const solSb = Object.keys(progress.solvedSentences).length;
+      const totSb = CURRICULUM.reduce((a, l) => a + l.sentences.length, 0);
 
       m.innerHTML = `
         <div class="stack">
           <div class="between">
-            <div><h2 class="h2">All 19 Levels</h2><div class="muted" style="font-size:13px">Your complete Spoken Tamil roadmap</div></div>
+            <div><h1 class="h2">All 19 Levels</h1><div class="muted" style="font-size:13px">Pass each 10Q exam with 80% to complete</div></div>
             <button id="rm-res" class="btn primary sm">Resume L${state.levelId} →</button>
           </div>
           <div class="stat-grid">
+            <div class="card"><div class="muted" style="font-size:12px">Completed</div><div style="font-size:24px;font-weight:800;color:var(--success)">${doneCount}<span class="muted" style="font-size:14px">/19</span></div></div>
             <div class="card"><div class="muted" style="font-size:12px">Total XP</div><div style="font-size:24px;font-weight:800;color:var(--primary)">${progress.xp}</div></div>
-            <div class="card"><div class="muted" style="font-size:12px">Cards Mastered</div><div style="font-size:24px;font-weight:800">${mast}<span class="muted" style="font-size:14px">/${all.length}</span></div></div>
+            <div class="card"><div class="muted" style="font-size:12px">Cards Learned</div><div style="font-size:24px;font-weight:800">${seenTotal}<span class="muted" style="font-size:14px">/${all.length}</span></div></div>
             <div class="card"><div class="muted" style="font-size:12px">SOV Puzzles</div><div style="font-size:24px;font-weight:800">${solSb}<span class="muted" style="font-size:14px">/${totSb}</span></div></div>
-            <div class="card"><div class="muted" style="font-size:12px">Review Due</div><div style="font-size:24px;font-weight:800;color:var(--warning)">${getDueCards().length}</div></div>
           </div>
           ${phases.map(ph => `
             <div class="stack" style="gap:8px">
               <div class="nav-heading" style="padding-left:2px">${esc(ph)}</div>
-              <div class="roadmap-grid">
+              <div class="review-grid">
                 ${map.get(ph).map(l => {
-                  const pct = getMastery(l);
+                  const done = isLevelComplete(l.id);
+                  const best = getBestPct(l.id);
+                  const seen = getLevelSeenStats(l);
                   return `
-                    <button class="card stack" style="text-align:left;gap:8px" data-olvl="${l.id}">
-                      <div class="between" style="width:100%">
+                    <div class="card stack" style="gap:10px;padding:15px">
+                      <div class="between">
                         <span class="pill primary mono">LEVEL ${l.id}</span>
-                        <span class="pill ${pct>=75?"success":""} mono">${pct}%</span>
+                        ${done
+                          ? `<span class="pill success mono">✓ ${best}%</span>`
+                          : (best !== null ? `<span class="pill warning mono">Best ${best}%</span>` : `<span class="pill mono">${seen.seen}/${seen.total}</span>`)}
                       </div>
-                      <div style="font-weight:700;font-size:15px">${esc(l.title)}</div>
-                      <div class="muted" style="font-size:12.5px">${esc(l.subtitle)}</div>
-                      <div class="pbar" style="width:100%"><div class="pbar-fill ${pct>=75?"done":""}" style="width:${pct}%"></div></div>
-                    </button>
+                      <div style="font-weight:700;font-size:15.5px;line-height:1.25">${esc(l.title)}</div>
+                      <div class="pbar"><div class="pbar-fill ${done?"done":""}" style="width:${done ? 100 : seen.pct}%"></div></div>
+                      <div class="row" style="gap:6px">
+                        <button class="btn sm primary" style="flex:1" data-olvl="${l.id}">🃏 Learn</button>
+                        <button class="btn sm ghost" data-orev="${l.id}">📚 Review</button>
+                      </div>
+                    </div>
                   `;
                 }).join("")}
               </div>
@@ -1334,14 +2416,15 @@
           </div>
         </div>
       `;
-      document.getElementById("rm-res")?.addEventListener("click", () => selectLevel(state.levelId));
-      m.querySelectorAll("[data-olvl]").forEach(b => b.addEventListener("click", () => selectLevel(Number(b.getAttribute("data-olvl")))));
+      document.getElementById("rm-res")?.addEventListener("click", () => selectLevel(state.levelId, "cards"));
+      m.querySelectorAll("[data-olvl]").forEach(b => b.addEventListener("click", () => selectLevel(Number(b.getAttribute("data-olvl")), "cards")));
+      m.querySelectorAll("[data-orev]").forEach(b => b.addEventListener("click", () => switchGlobal("review", Number(b.getAttribute("data-orev")))));
       document.getElementById("rm-reset")?.addEventListener("click", () => {
-        if (confirm("Reset all XP, flashcards, and quiz progress?")) { localStorage.removeItem(STORAGE_KEY); progress = loadProgress(); selectLevel(1); }
+        if (confirm("Reset all XP, cards, completed lessons, and exam scores?")) { localStorage.removeItem(STORAGE_KEY); progress = loadProgress(); selectLevel(1, "cards"); }
       });
     }
 
-    // Search Modal
+    // ==================== SEARCH MODAL ====================
     const sModal = document.getElementById("search-modal");
     const sInput = document.getElementById("search-input");
     const sRes = document.getElementById("search-results");
@@ -1356,9 +2439,9 @@
       }
       const hits = [];
       for (const l of CURRICULUM) {
-        if (l.title.toLowerCase().includes(k) || l.subtitle.toLowerCase().includes(k)) hits.push({ t:"Level", lid:l.id, tab:"lesson", title:`L${l.id}: ${l.title}`, sub:l.subtitle });
-        for (const s of l.sections) if (s.heading.toLowerCase().includes(k)) hits.push({ t:"Topic", lid:l.id, tab:"lesson", title:s.heading, sub:`Level ${l.id}` });
-        for (const c of l.flashcards) if (c.tamil.toLowerCase().includes(k) || c.english.toLowerCase().includes(k)) hits.push({ t:"Card", lid:l.id, tab:"flashcards", title:`${c.tamil} — ${c.english}`, sub:`L${l.id} · ${c.example||c.tag}`, say:c.tamil, scr:c.script });
+        if (l.title.toLowerCase().includes(k) || l.subtitle.toLowerCase().includes(k)) hits.push({ t:"Level", lid:l.id, act:"cards", title:`L${l.id}: ${l.title}`, sub:l.phase });
+        for (const s of l.sections) if (s.heading.toLowerCase().includes(k)) hits.push({ t:"Rule", lid:l.id, act:"review-rules", title:s.heading, sub:`Level ${l.id}` });
+        for (const c of l.flashcards) if (c.tamil.toLowerCase().includes(k) || c.english.toLowerCase().includes(k)) hits.push({ t:"Card", lid:l.id, act:"words", title:`${c.tamil} — ${c.english}`, sub:`L${l.id} · ${c.example||c.tag}`, say:c.tamil, scr:c.script });
       }
       if (!hits.length) { sRes.innerHTML = `<div class="muted" style="padding:24px;text-align:center">No matches for "${esc(q)}"</div>`; return; }
       sRes.innerHTML = hits.slice(0, 30).map((h, i) => `
@@ -1371,10 +2454,21 @@
         </div>
       `).join("");
       sRes.querySelectorAll("[data-hsay]").forEach(b => b.addEventListener("click", (e) => { e.stopPropagation(); speak(b.getAttribute("data-hsay"), b.getAttribute("data-hscr"), b); }));
-      sRes.querySelectorAll("[data-hi]").forEach(r => r.addEventListener("click", () => { const h = hits[Number(r.getAttribute("data-hi"))]; closeSearch(); selectLevel(h.lid, h.tab); }));
+      sRes.querySelectorAll("[data-hi]").forEach(r => r.addEventListener("click", () => {
+        const h = hits[Number(r.getAttribute("data-hi"))];
+        closeSearch();
+        if (h.act === "review-rules") {
+          state.mode = "review"; state.reviewLevelId = h.lid; state.reviewSubTab = "rules"; state.reviewOpenRule = 0;
+          syncChrome(); render();
+        } else if (h.act === "words") {
+          selectLevel(h.lid, "cards", "words");
+        } else {
+          selectLevel(h.lid, "cards", "all");
+        }
+      }));
     }
 
-    // Bindings
+    // ==================== GLOBAL BINDINGS ====================
     document.querySelectorAll("[data-bnav]").forEach(b => b.addEventListener("click", () => {
       const m = b.getAttribute("data-bnav");
       if (m === "level") selectLevel(state.levelId, state.tab);
@@ -1394,6 +2488,14 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && sModal.classList.contains("open")) return closeSearch();
       if (e.key === "/" && !sModal.classList.contains("open") && e.target.tagName !== "INPUT") { e.preventDefault(); openSearch(); }
+      if (state.mode === "level" && state.tab === "cards" && !sModal.classList.contains("open") && e.target.tagName !== "INPUT") {
+        if (e.key === "ArrowRight") document.getElementById("card-next")?.click() || document.getElementById("card-gotit")?.click();
+        else if (e.key === "ArrowLeft") document.getElementById("card-prev")?.click();
+        else if (e.key === " ") {
+          const flip = document.getElementById("card-flip");
+          if (flip) { e.preventDefault(); flip.click(); }
+        }
+      }
     });
 
     // Register Offline Service Worker
