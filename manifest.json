@@ -1,0 +1,25 @@
+{
+  "name": "Vanakkam Studio \u2014 Spoken Tamil",
+  "short_name": "Vanakkam",
+  "description": "19-Level Spoken Tamil Accelerator with SRS flashcards, SOV sentence builder, quizzes, and verb conjugator.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f1117",
+  "theme_color": "#c84e2a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
