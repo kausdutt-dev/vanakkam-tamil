@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vanakkam-tamil-v2';
+const CACHE_NAME = 'vanakkam-tamil-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -27,10 +27,10 @@ self.addEventListener('fetch', (event) => {
   const isNav = event.request.mode === 'navigate' || event.request.url.endsWith('.html') || event.request.url.endsWith('/');
   if (isNav) {
     event.respondWith(
-      fetch(event.request).then((resp) => {
+      fetch(event.request, { cache: 'no-cache' }).then((resp) => {
         if (resp && resp.status === 200 && resp.type === 'basic') {
           const clone = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
         }
         return resp;
       }).catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
