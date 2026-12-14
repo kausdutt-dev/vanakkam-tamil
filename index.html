@@ -679,11 +679,7 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
-          <div class="brand-icon">த</div>
-          <div>
-            <div class="brand-title">Vanakkam Studio</div>
-            <div class="brand-sub">Spoken Tamil Cards & Exams</div>
-          </div>
+          <div class="brand-icon" title="Vanakkam Studio">த</div>
         </div>
 
         <div class="topbar-actions">
@@ -779,8 +775,8 @@
         </div>
 
         <div style="padding:11px 13px;border-radius:12px;background:var(--surface-alt);font-size:12.5px">
-          <div style="font-weight:700;margin-bottom:3px">🔊 Authentic Tamil Nadu Audio Active</div>
-          <div class="muted">Lesson cards, examples, rules, and exams play native <strong>ta-IN (Pallavi Neural)</strong> Tamil recordings — tap <strong>1.0× / 0.75×</strong> in the header to slow down pronunciation.</div>
+          <div style="font-weight:700;margin-bottom:3px">🔊 Authentic Tamil Audio Active</div>
+          <div class="muted">Lesson cards, examples, rules, and exams play verified <strong>Tamil (ta-IN)</strong> pronunciation clips — tap <strong>1.0× / 0.75×</strong> in the header to slow down speech.</div>
         </div>
       </div>
     </div>
@@ -1003,10 +999,10 @@
     };
 
     // ==================== AUTHENTIC TAMIL AUDIO ENGINE ====================
-    // Plays pre-generated Neural Tamil (ta-IN-PallaviNeural) MP3 clips first,
+    // Plays pre-generated verified Tamil (ta-IN) MP3 clips first,
     // with a fixed iOS ta-IN SpeechSynthesis fallback for dynamic phrases.
     let AUDIO_MAP = {};
-    fetch("./audio/index.json").then(r => r.ok ? r.json() : {}).then(m => { AUDIO_MAP = m || {}; }).catch(() => {});
+    fetch("./audio/index.json?v=2").then(r => r.ok ? r.json() : {}).then(m => { AUDIO_MAP = m || {}; }).catch(() => {});
 
     const audioPlayer = new Audio();
     audioPlayer.playsInline = true;
@@ -1062,7 +1058,7 @@
       if (mp3File) {
         try {
           if (el) { activeSpeakEl = el; el.classList.add("speaking"); }
-          audioPlayer.src = "./audio/" + mp3File;
+          audioPlayer.src = "./audio/" + mp3File + "?v=2";
           audioPlayer.playbackRate = progress.speechRate || 1.0;
           const p = audioPlayer.play();
           if (p && typeof p.catch === "function") {

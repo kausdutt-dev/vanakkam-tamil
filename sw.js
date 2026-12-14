@@ -1,5 +1,5 @@
-const CACHE_NAME = 'vanakkam-tamil-v4';
-const AUDIO_CACHE = 'vanakkam-audio-v1';
+const CACHE_NAME = 'vanakkam-tamil-v5';
+const AUDIO_CACHE = 'vanakkam-audio-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (event) => {
   const url = event.request.url;
 
   // Persistent cache-first for Tamil MP3 clips (cached on first play for offline replay)
-  if (url.includes('/audio/') && url.endsWith('.mp3')) {
+  if (url.includes('/audio/') && url.includes('.mp3')) {
     event.respondWith(
       caches.open(AUDIO_CACHE).then((cache) =>
         cache.match(event.request).then((cached) => {
