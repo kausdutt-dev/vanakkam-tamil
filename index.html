@@ -688,6 +688,7 @@
 
         <div class="topbar-actions">
           <div class="stat-strip">
+            <span title="Daily study streak">🔥 <strong id="st-streak">0</strong>d</span>
             <span>★ <strong id="st-xp">0</strong> XP</span>
             <span><strong id="st-lvls">0</strong>/19 completed</span>
             <span><strong id="st-mastered">0</strong>/<span id="st-total">292</span> cards</span>
@@ -696,6 +697,9 @@
             <span>தமிழ்</span><span id="dot-script" class="dot"></span>
           </button>
           <button id="btn-speed" class="icon-btn" title="Speech speed">1.0×</button>
+          <button id="btn-reminder" class="icon-btn" title="Daily study reminder">
+            <span>🔔</span><span id="dot-rem" class="dot off"></span>
+          </button>
           <button id="btn-theme" class="icon-btn" title="Toggle Light/Dark theme">◐</button>
           <button id="btn-search" class="icon-btn" title="Search (/)">🔍</button>
         </div>
@@ -727,6 +731,58 @@
         <button id="btn-close-search" class="btn sm">Close</button>
       </div>
       <div class="search-list" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Daily Study Reminder Modal -->
+  <div class="modal-bg" id="reminder-modal">
+    <div class="modal-box">
+      <div class="between" style="padding:14px 16px;border-bottom:1px solid var(--border)">
+        <div class="row" style="gap:8px">
+          <span style="font-size:18px">🔔</span>
+          <strong style="font-size:16px">Daily Study Reminder</strong>
+        </div>
+        <button id="btn-close-rem" class="btn sm">Close</button>
+      </div>
+      <div class="stack" style="padding:16px;gap:14px">
+        <div class="between" style="padding:11px 13px;border-radius:12px;background:var(--surface-alt)">
+          <div>
+            <div style="font-weight:700;font-size:14.5px">🔥 <span id="rem-streak-num">0</span>-day study streak</div>
+            <div class="muted" id="rem-today-msg" style="font-size:12px">Study a card or quiz today to start your streak</div>
+          </div>
+          <span class="pill success" id="rem-saved-badge" style="display:none">✓ Scheduled</span>
+        </div>
+
+        <div class="stack" style="gap:6px">
+          <label for="rem-time" class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase">Reminder Time</label>
+          <input id="rem-time" type="time" value="20:00" style="width:100%;min-height:44px;padding:8px 12px;border-radius:11px;border:1px solid var(--border);background:var(--bg);font-size:16px;font-weight:700" />
+        </div>
+
+        <div class="stack" style="gap:6px">
+          <span class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase">Repeat</span>
+          <div class="filter-row" id="rem-freq-row">
+            <button class="f-pill active" data-rfreq="daily" type="button">Every Day</button>
+            <button class="f-pill" data-rfreq="weekdays" type="button">Weekdays</button>
+            <button class="f-pill" data-rfreq="weekends" type="button">Weekends</button>
+          </div>
+        </div>
+
+        <div class="stack" style="gap:6px">
+          <label for="rem-msg" class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase">Alert Label</label>
+          <input id="rem-msg" type="text" value="Vanakkam! 5 mins of Spoken Tamil" maxlength="70" style="width:100%;min-height:42px;padding:8px 12px;border-radius:11px;border:1px solid var(--border);background:var(--bg);font-size:14px" />
+        </div>
+
+        <button id="btn-download-ics" class="btn primary" style="width:100%">📅 Add Daily Reminder to iPhone Calendar</button>
+        <div id="rem-confirm" class="callout ok" style="display:none;font-size:13px">
+          <span>✓</span>
+          <div>Calendar reminder downloaded! Tap <strong>Add All / Add</strong> on iPhone to receive a daily alert with a direct link back to Vanakkam.</div>
+        </div>
+
+        <div style="padding:11px 13px;border-radius:12px;background:var(--surface-alt);font-size:12.5px">
+          <div style="font-weight:700;margin-bottom:3px">🔊 Authentic Tamil Nadu Audio Active</div>
+          <div class="muted">Lesson cards, examples, rules, and exams play native <strong>ta-IN (Pallavi Neural)</strong> Tamil recordings — tap <strong>1.0× / 0.75×</strong> in the header to slow down pronunciation.</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -846,7 +902,9 @@
         showScript: true,
         speechRate: 1.0,
         activeLevel: 1,
-        theme: null
+        theme: null,
+        streak: { count: 0, lastDay: null },
+        reminder: { time: "20:00", freq: "daily", msg: "Vanakkam! 5 mins of Spoken Tamil", scheduled: false }
       };
       try {
         const r = localStorage.getItem(STORAGE_KEY);
@@ -861,7 +919,9 @@
             seenCards: parsed.seenCards || {},
             srs: parsed.srs || {},
             solvedSentences: parsed.solvedSentences || {},
-            quizBest: parsed.quizBest || {}
+            quizBest: parsed.quizBest || {},
+            streak: { ...defaults.streak, ...(parsed.streak || {}) },
+            reminder: { ...defaults.reminder, ...(parsed.reminder || {}) }
           };
         }
       } catch (e) {}
@@ -869,6 +929,34 @@
     }
     let progress = loadProgress();
     function saveProgress() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+    function localDayKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getCurrentStreak() {
+      const st = progress.streak || { count: 0, lastDay: null };
+      if (!st.lastDay) return 0;
+      const today = localDayKey();
+      const yest = localDayKey(new Date(Date.now() - 86400000));
+      if (st.lastDay === today || st.lastDay === yest) return st.count || 0;
+      return 0;
+    }
+
+    function recordStudyActivity() {
+      const today = localDayKey();
+      const st = progress.streak || { count: 0, lastDay: null };
+      if (st.lastDay === today) return;
+      const yest = localDayKey(new Date(Date.now() - 86400000));
+      progress.streak = {
+        count: st.lastDay === yest ? (st.count || 0) + 1 : 1,
+        lastDay: today
+      };
+      saveProgress();
+    }
 
     function applyTheme() {
       const prefDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -914,32 +1002,81 @@
       cheatOpen: 0
     };
 
-    // Speech synthesis (iOS Safari supports ta-IN natively!)
+    // ==================== AUTHENTIC TAMIL AUDIO ENGINE ====================
+    // Plays pre-generated Neural Tamil (ta-IN-PallaviNeural) MP3 clips first,
+    // with a fixed iOS ta-IN SpeechSynthesis fallback for dynamic phrases.
+    let AUDIO_MAP = {};
+    fetch("./audio/index.json").then(r => r.ok ? r.json() : {}).then(m => { AUDIO_MAP = m || {}; }).catch(() => {});
+
+    const audioPlayer = new Audio();
+    audioPlayer.playsInline = true;
+    let activeSpeakEl = null;
+
+    function clearSpeakVisual() {
+      if (activeSpeakEl) { activeSpeakEl.classList.remove("speaking"); activeSpeakEl = null; }
+    }
+    audioPlayer.addEventListener("ended", clearSpeakVisual);
+    audioPlayer.addEventListener("error", clearSpeakVisual);
+
     let tamilVoice = null;
     function loadVoices() {
       if (!("speechSynthesis" in window)) return;
-      const vs = window.speechSynthesis.getVoices();
-      tamilVoice = vs.find(v => v.lang && v.lang.toLowerCase().startsWith("ta"))
-        || vs.find(v => v.lang && v.lang.toLowerCase() === "en-in") || null;
+      const vs = window.speechSynthesis.getVoices() || [];
+      tamilVoice = vs.find(v => v.lang && v.lang.toLowerCase() === "ta-in")
+        || vs.find(v => v.lang && v.lang.toLowerCase().startsWith("ta"))
+        || null;
     }
     if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
 
-    function speak(roman, script, el) {
+    function speakFallbackTTS(roman, script, el) {
       if (!("speechSynthesis" in window)) return;
       try {
+        loadVoices();
         window.speechSynthesis.cancel();
-        const useScript = tamilVoice && tamilVoice.lang.toLowerCase().startsWith("ta") && script;
-        const u = new SpeechSynthesisUtterance(useScript ? script : roman);
+        const hasTamilScript = Boolean(script && /[\u0B80-\u0BFF]/.test(script));
+        const cleanText = (hasTamilScript ? script : roman || "").replace(/\s*\/\s*/g, ", ");
+        if (!cleanText) return;
+        const u = new SpeechSynthesisUtterance(cleanText);
         if (tamilVoice) u.voice = tamilVoice;
-        u.lang = useScript ? "ta-IN" : "en-IN";
+        u.lang = hasTamilScript || tamilVoice ? "ta-IN" : "en-IN";
         u.rate = progress.speechRate || 1.0;
         if (el) {
+          clearSpeakVisual();
+          activeSpeakEl = el;
           el.classList.add("speaking");
-          u.onend = () => el.classList.remove("speaking");
-          u.onerror = () => el.classList.remove("speaking");
+          u.onend = clearSpeakVisual;
+          u.onerror = clearSpeakVisual;
         }
         window.speechSynthesis.speak(u);
       } catch (e) {}
+    }
+
+    function speak(roman, script, el, audioId = "") {
+      clearSpeakVisual();
+      try { audioPlayer.pause(); } catch (e) {}
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+
+      const norm = String(roman || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const mp3File = audioId || AUDIO_MAP[norm] || "";
+
+      if (mp3File) {
+        try {
+          if (el) { activeSpeakEl = el; el.classList.add("speaking"); }
+          audioPlayer.src = "./audio/" + mp3File;
+          audioPlayer.playbackRate = progress.speechRate || 1.0;
+          const p = audioPlayer.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              clearSpeakVisual();
+              speakFallbackTTS(roman, script, el);
+            });
+          }
+          return;
+        } catch (e) {
+          clearSpeakVisual();
+        }
+      }
+      speakFallbackTTS(roman, script, el);
     }
 
     const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -973,6 +1110,7 @@
       progress.srs[id] = { box, reps: (prev.reps || 0) + 1, nextReview: Date.now() + delay };
       progress.seenCards[id] = true;
       progress.xp += xp;
+      recordStudyActivity();
       saveProgress();
       syncChrome();
     }
@@ -1105,6 +1243,7 @@
             promptScript: card.script || "",
             sayText: card.tamil,
             sayScript: card.script || "",
+            audioId: `${card.id}.mp3`,
             options: mixed.map(x => x.opt),
             answerIndex: mixed.findIndex(x => x.isAns),
             explanation: `${card.tamil}${card.script ? " (" + card.script + ")" : ""} = ${card.english}.${card.example ? ` Example: "${card.example}" (${card.exampleEn})` : ""}`
@@ -1163,11 +1302,16 @@
       const all = getAllCards();
       const mastered = all.filter(c => (progress.srs[c.id]?.box || 0) >= 3 || progress.seenCards[c.id]).length;
       const lvlsDone = CURRICULUM.filter(l => isLevelComplete(l.id)).length;
+      const streak = getCurrentStreak();
+      const stStreak = document.getElementById("st-streak");
+      if (stStreak) stStreak.textContent = streak;
       document.getElementById("st-xp").textContent = progress.xp;
       document.getElementById("st-mastered").textContent = mastered;
       document.getElementById("st-total").textContent = all.length;
       document.getElementById("st-lvls").textContent = lvlsDone;
       document.getElementById("dot-script").className = "dot" + (progress.showScript ? "" : " off");
+      const dotRem = document.getElementById("dot-rem");
+      if (dotRem) dotRem.className = "dot" + (progress.reminder?.scheduled ? "" : " off");
       document.getElementById("btn-speed").textContent = (progress.speechRate === 0.75 ? "0.75×" : "1.0×");
 
       const bDone = document.getElementById("bnav-done");
@@ -1598,8 +1742,8 @@
         }, { passive: true });
       }
 
-      document.getElementById("card-say")?.addEventListener("click", (e) => { e.stopPropagation(); speak(card.tamil, card.script, e.currentTarget); });
-      document.getElementById("card-say-ex")?.addEventListener("click", (e) => { e.stopPropagation(); speak(card.example, "", e.currentTarget); });
+      document.getElementById("card-say")?.addEventListener("click", (e) => { e.stopPropagation(); speak(card.tamil, card.script, e.currentTarget, `${card.id}.mp3`); });
+      document.getElementById("card-say-ex")?.addEventListener("click", (e) => { e.stopPropagation(); speak(card.example, "", e.currentTarget, `${card.id}-ex.mp3`); });
       document.getElementById("card-dir")?.addEventListener("click", () => { state.cardDir = isTa ? "en2ta" : "ta2en"; state.cardFlipped = false; render(); });
       document.getElementById("card-flip")?.addEventListener("click", () => { state.cardFlipped = true; render(); });
       document.getElementById("card-prev")?.addEventListener("click", goPrev);
@@ -1730,7 +1874,7 @@
         </div>
       `;
 
-      document.getElementById("ex-say")?.addEventListener("click", (e) => speak(q.sayText, q.sayScript, e.currentTarget));
+      document.getElementById("ex-say")?.addEventListener("click", (e) => speak(q.sayText, q.sayScript, e.currentTarget, q.audioId || ""));
 
       el.querySelectorAll("[data-qopt]").forEach(b => b.addEventListener("click", () => {
         const i = Number(b.getAttribute("data-qopt"));
@@ -1754,6 +1898,7 @@
           state.examSel = null;
         } else {
           state.examDone = true;
+          recordStudyActivity();
           const pct = Math.round((state.examScore / qs.length) * 100);
           const prevExam = progress.examBest[lvl.id] || { score: 0, pct: 0 };
           if (pct >= prevExam.pct) {
@@ -1986,13 +2131,13 @@
         body.querySelectorAll("[data-rwsay]").forEach(b => b.addEventListener("click", (e) => {
           e.stopPropagation();
           const c = lvl.flashcards[Number(b.getAttribute("data-rwsay"))];
-          speak(c.tamil, c.script, b);
+          speak(c.tamil, c.script, b, `${c.id}.mp3`);
         }));
         body.querySelectorAll("[data-rw]").forEach(el => el.addEventListener("click", () => {
           const idx = Number(el.getAttribute("data-rw"));
           const c = lvl.flashcards[idx];
           state.reviewExpandedWord = state.reviewExpandedWord === idx ? null : idx;
-          speak(c.tamil, c.script);
+          speak(c.tamil, c.script, null, `${c.id}.mp3`);
           render();
         }));
       } else if (state.reviewSubTab === "rules") {
@@ -2047,7 +2192,7 @@
               <div class="card stack" style="gap:6px;padding:15px">
                 <div class="between">
                   <span class="pill primary mono">${esc(s.pattern)}</span>
-                  <button class="btn sm ghost" data-ssay="${esc(s.tamil)}" data-sscr="${esc(s.script || "")}">🔊 Listen</button>
+                  <button class="btn sm ghost" data-ssay="${esc(s.tamil)}" data-sscr="${esc(s.script || "")}" data-said="${esc(s.id)}.mp3">🔊 Listen</button>
                 </div>
                 <div style="font-weight:800;font-size:17px">${esc(s.tamil)}</div>
                 ${progress.showScript && s.script ? `<div style="color:var(--primary);font-size:15px">${esc(s.script)}</div>` : ""}
@@ -2056,7 +2201,7 @@
             `).join("")}
           </div>
         `;
-        body.querySelectorAll("[data-ssay]").forEach(b => b.addEventListener("click", () => speak(b.getAttribute("data-ssay"), b.getAttribute("data-sscr"), b)));
+        body.querySelectorAll("[data-ssay]").forEach(b => b.addEventListener("click", () => speak(b.getAttribute("data-ssay"), b.getAttribute("data-sscr"), b, b.getAttribute("data-said") || "")));
       }
     }
 
@@ -2121,7 +2266,7 @@
       `;
       document.getElementById("srs-card")?.addEventListener("click", (e) => { if (e.target.closest("button")) return; state.srsFlipped = !state.srsFlipped; render(); });
       document.getElementById("srs-rev")?.addEventListener("click", () => { state.srsFlipped = true; render(); });
-      document.getElementById("srs-say")?.addEventListener("click", (e) => { e.stopPropagation(); speak(c.tamil, c.script, e.currentTarget); });
+      document.getElementById("srs-say")?.addEventListener("click", (e) => { e.stopPropagation(); speak(c.tamil, c.script, e.currentTarget, `${c.id}.mp3`); });
       el.querySelectorAll("[data-sr]").forEach(b => b.addEventListener("click", () => {
         const rating = Number(b.getAttribute("data-sr"));
         rateCard(c.id, rating);
@@ -2199,15 +2344,16 @@
         const ok = state.sbSel.map(t => t.text.toLowerCase()).join(" ") === s.tokens.map(t => t.toLowerCase()).join(" ");
         state.sbChecked = ok ? "ok" : "bad";
         if (ok) {
+          recordStudyActivity();
           if (!progress.solvedSentences[s.id]) { progress.solvedSentences[s.id] = true; progress.xp += 10; saveProgress(); syncChrome(); }
-          speak(s.tamil, s.script);
+          speak(s.tamil, s.script, null, `${s.id}.mp3`);
         }
         render();
       });
       document.getElementById("sb-show")?.addEventListener("click", () => {
         state.sbSel = s.tokens.map((t, i) => ({ i, text: t })); state.sbAvail = []; state.sbChecked = "ok"; render();
       });
-      document.getElementById("sb-say")?.addEventListener("click", (e) => speak(s.tamil, s.script, e.currentTarget));
+      document.getElementById("sb-say")?.addEventListener("click", (e) => speak(s.tamil, s.script, e.currentTarget, `${s.id}.mp3`));
       document.getElementById("sb-next")?.addEventListener("click", () => {
         if (state.sbIdx < sents.length - 1) { state.sbIdx++; initSB(); render(); }
         else { startExam(lvl.id); }
@@ -2468,6 +2614,107 @@
       }));
     }
 
+    // ==================== DAILY REMINDER MODAL & .ICS EXPORT ====================
+    const rModal = document.getElementById("reminder-modal");
+    const rTime = document.getElementById("rem-time");
+    const rMsg = document.getElementById("rem-msg");
+    const rConfirm = document.getElementById("rem-confirm");
+    let rFreq = progress.reminder?.freq || "daily";
+
+    function syncReminderModal() {
+      const streak = getCurrentStreak();
+      const studiedToday = progress.streak?.lastDay === localDayKey();
+      document.getElementById("rem-streak-num").textContent = streak;
+      document.getElementById("rem-today-msg").textContent = studiedToday
+        ? "✓ You practiced Tamil today — keep it going!"
+        : "Practice a card or exam today to keep your streak alive";
+      const badge = document.getElementById("rem-saved-badge");
+      if (progress.reminder?.scheduled) {
+        badge.style.display = "inline-flex";
+        badge.textContent = `✓ ${progress.reminder.time}`;
+      } else {
+        badge.style.display = "none";
+      }
+      rTime.value = progress.reminder?.time || "20:00";
+      rMsg.value = progress.reminder?.msg || "Vanakkam! 5 mins of Spoken Tamil";
+      rFreq = progress.reminder?.freq || "daily";
+      document.querySelectorAll("[data-rfreq]").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-rfreq") === rFreq);
+      });
+    }
+
+    function openReminder() {
+      rConfirm.style.display = "none";
+      syncReminderModal();
+      rModal.classList.add("open");
+    }
+    function closeReminder() { rModal.classList.remove("open"); }
+
+    function escapeICS(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+    }
+
+    function downloadReminderICS() {
+      const timeVal = rTime.value || "20:00";
+      const msgVal = (rMsg.value || "Vanakkam! 5 mins of Spoken Tamil").trim();
+      const [hh, mm] = timeVal.split(":").map(n => parseInt(n, 10) || 0);
+
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+      if (start.getTime() <= now.getTime()) start.setDate(start.getDate() + 1);
+      const end = new Date(start.getTime() + 10 * 60000);
+
+      const pad = (n) => String(n).padStart(2, "0");
+      const fmtLocal = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+      const fmtUTC = (d) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
+
+      let rrule = "FREQ=DAILY";
+      if (rFreq === "weekdays") rrule = "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR";
+      else if (rFreq === "weekends") rrule = "FREQ=WEEKLY;BYDAY=SA,SU";
+
+      const appUrl = "https://kausdutt-dev.github.io/vanakkam-tamil/";
+      const uid = `vanakkam-daily-${Date.now()}@kausdutt-dev.github.io`;
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Vanakkam Studio//Spoken Tamil PWA//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        `UID:${uid}`,
+        `DTSTAMP:${fmtUTC(now)}`,
+        `DTSTART:${fmtLocal(start)}`,
+        `DTEND:${fmtLocal(end)}`,
+        `RRULE:${rrule}`,
+        `SUMMARY:${escapeICS(msgVal)}`,
+        `DESCRIPTION:${escapeICS("Time to practice Spoken Tamil cards & exams! Open Vanakkam Studio: " + appUrl)}`,
+        `URL;VALUE=URI:${appUrl}`,
+        "BEGIN:VALARM",
+        "TRIGGER:PT0M",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:${escapeICS(msgVal)}`,
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = "vanakkam-daily-reminder.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+
+      progress.reminder = { time: timeVal, freq: rFreq, msg: msgVal, scheduled: true };
+      saveProgress();
+      syncChrome();
+      syncReminderModal();
+      rConfirm.style.display = "flex";
+    }
+
     // ==================== GLOBAL BINDINGS ====================
     document.querySelectorAll("[data-bnav]").forEach(b => b.addEventListener("click", () => {
       const m = b.getAttribute("data-bnav");
@@ -2476,6 +2723,14 @@
     }));
     document.getElementById("btn-script").addEventListener("click", () => { progress.showScript = !progress.showScript; saveProgress(); syncChrome(); render(); });
     document.getElementById("btn-speed").addEventListener("click", () => { progress.speechRate = progress.speechRate === 1.0 ? 0.75 : 1.0; saveProgress(); syncChrome(); });
+    document.getElementById("btn-reminder").addEventListener("click", openReminder);
+    document.getElementById("btn-close-rem").addEventListener("click", closeReminder);
+    rModal.addEventListener("click", (e) => { if (e.target === rModal) closeReminder(); });
+    document.querySelectorAll("[data-rfreq]").forEach(b => b.addEventListener("click", () => {
+      rFreq = b.getAttribute("data-rfreq");
+      document.querySelectorAll("[data-rfreq]").forEach(x => x.classList.toggle("active", x === b));
+    }));
+    document.getElementById("btn-download-ics").addEventListener("click", downloadReminderICS);
     document.getElementById("btn-theme").addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme");
       progress.theme = cur === "dark" ? "light" : "dark";
@@ -2486,9 +2741,12 @@
     sModal.addEventListener("click", (e) => { if (e.target === sModal) closeSearch(); });
     sInput.addEventListener("input", (e) => renderSearch(e.target.value));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && sModal.classList.contains("open")) return closeSearch();
-      if (e.key === "/" && !sModal.classList.contains("open") && e.target.tagName !== "INPUT") { e.preventDefault(); openSearch(); }
-      if (state.mode === "level" && state.tab === "cards" && !sModal.classList.contains("open") && e.target.tagName !== "INPUT") {
+      if (e.key === "Escape") {
+        if (sModal.classList.contains("open")) return closeSearch();
+        if (rModal.classList.contains("open")) return closeReminder();
+      }
+      if (e.key === "/" && !sModal.classList.contains("open") && !rModal.classList.contains("open") && e.target.tagName !== "INPUT") { e.preventDefault(); openSearch(); }
+      if (state.mode === "level" && state.tab === "cards" && !sModal.classList.contains("open") && !rModal.classList.contains("open") && e.target.tagName !== "INPUT") {
         if (e.key === "ArrowRight") document.getElementById("card-next")?.click() || document.getElementById("card-gotit")?.click();
         else if (e.key === "ArrowLeft") document.getElementById("card-prev")?.click();
         else if (e.key === " ") {
